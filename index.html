@@ -1,20 +1,1415 @@
-<!doctype html>
+!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0e0d0b" />
-    <meta name="description" content="Buildifo designs and engineers durable systems, products, automation, and intelligence for ambitious businesses." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Buildifo | Better systems. Stronger businesses." />
-    <meta property="og:description" content="Senior engineering and sharp design thinking for software that holds up." />
-    <meta property="og:url" content="https://buildifo.com/" />
-    <link rel="canonical" href="https://buildifo.com/" />
-    <title>Buildifo | Better systems. Stronger businesses.</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buildifo — AI Receptionist for Clinics &amp; Dental Practices in Pakistan (Urdu &amp; English)</title>
+<meta name="description" content="Buildifo answers your clinic's calls in Urdu and English, books appointments, and answers fee and timing questions, day or night. Free 7-day trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1730;
+    --ink-2:#182346;
+    --ink-3:#1E2E52;
+    --paper:#FBF9F4;
+    --brass:#C9973E;
+    --brass-soft:#DBAB58;
+    --coral:#E2574C;
+    --sage:#5F9E7F;
+    --slate:#8791A8;
+    --slate-dim:#5D6785;
+    --line: rgba(255,255,255,0.09);
+  }
+  *{box-sizing:border-box;}
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 24px; }
+  section{ padding:96px 0; border-top:1px solid var(--line); }
+  section:first-of-type{ border-top:none; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--brass); margin-bottom:16px; font-weight:600;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  em{ font-style:italic; color:var(--brass); }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:40; background:rgba(14,23,48,0.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1160px; margin:0 auto; padding:16px 24px; display:flex; align-items:center;
+    justify-content:space-between; gap:20px;
+  }
+  .logo{ font-family:'Fraunces', serif; font-weight:600; font-size:18px; letter-spacing:-0.01em; display:flex; align-items:center; gap:8px; }
+  .logo .mark{ width:9px; height:9px; border-radius:50%; background:var(--brass); display:inline-block; }
+  .nav-links{ display:flex; gap:28px; font-size:14px; color:var(--slate); }
+  .nav-links a{ text-decoration:none; transition:color 0.15s ease; }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-cta{ display:flex; gap:10px; }
+  @media (max-width:760px){ .nav-links{ display:none; } }
+
+  .btn{
+    background:var(--brass); color:var(--ink); border:none; font-family:'Inter', sans-serif;
+    font-weight:700; font-size:14px; padding:12px 22px; border-radius:9px; cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{ background:var(--brass-soft); transform:translateY(-1px); }
+  .btn:active{ transform:translateY(0px); }
+  .btn:disabled{ opacity:0.5; cursor:not-allowed; transform:none; }
+  .btn.small{ padding:10px 16px; font-size:13px; }
+  .btn.ghost{ background:transparent; color:var(--slate); border:1px solid var(--line); }
+  .btn.ghost:hover{ background:rgba(255,255,255,0.04); color:var(--paper); }
+  .btn.outline{ background:transparent; color:var(--brass); border:1px solid var(--brass); }
+  .btn.outline:hover{ background:rgba(201,151,62,0.10); }
+  .btn.on-dark{ background:transparent; color:var(--paper); border:1px solid rgba(255,255,255,0.25); }
+  .btn.on-dark:hover{ background:rgba(255,255,255,0.06); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:88px 0 96px; border-top:none; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero h1{ font-size:clamp(34px, 4.6vw, 54px); line-height:1.06; margin-bottom:22px; max-width:600px; }
+  .hero .sub{ font-size:17px; color:var(--slate); max-width:480px; line-height:1.65; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; }
+
+  .hero-card{
+    background:linear-gradient(165deg, var(--ink-3), var(--ink-2));
+    border:1px solid var(--line); border-radius:20px; padding:26px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  }
+  .hero-card-head{ display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--slate); margin-bottom:20px; }
+  .hero-card-head .live-dot{ width:7px;height:7px;border-radius:50%; background:var(--sage); box-shadow:0 0 0 0 rgba(95,158,127,0.6); animation:pulse-sage 2s infinite; }
+  @keyframes pulse-sage{ 0%{box-shadow:0 0 0 0 rgba(95,158,127,0.5);} 70%{box-shadow:0 0 0 8px rgba(95,158,127,0);} 100%{box-shadow:0 0 0 0 rgba(95,158,127,0);} }
+  .mock-step{ display:flex; align-items:center; gap:14px; padding:13px 0; }
+  .mock-step .num{
+    width:28px; height:28px; border-radius:8px; background:rgba(201,151,62,0.14); border:1px solid rgba(201,151,62,0.3);
+    display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;
+  }
+  .mock-step .txt .t{ font-size:14.5px; font-weight:600; color:var(--paper); }
+  .mock-step .txt .d{ font-size:12px; color:var(--slate); margin-top:1px; }
+  .mock-connector{ width:1px; height:16px; background:var(--line); margin-left:14px; }
+  .mock-step.done .num{ background:rgba(95,158,127,0.18); border-color:rgba(95,158,127,0.35); color:var(--sage); }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{ padding:44px 0; }
+  .trust-label{ font-size:12.5px; color:var(--slate-dim); text-align:center; margin-bottom:20px; font-family:'JetBrains Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; }
+  .trust-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .trust-pill{
+    font-size:14px; color:var(--paper); background:rgba(255,255,255,0.03); border:1px solid var(--line);
+    border-radius:20px; padding:9px 18px;
+  }
+
+  /* ---------- PROBLEM ---------- */
+  .problem-inner{ max-width:680px; }
+  .problem h2{ font-size:clamp(28px, 3.6vw, 40px); line-height:1.15; margin-bottom:20px; }
+  .problem p{ font-size:16.5px; color:var(--slate); line-height:1.7; margin:0 0 12px; }
+
+  /* ---------- FEATURES ---------- */
+  .feature-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding:52px 0;
+    border-top:1px solid var(--line);
+  }
+  .feature-row:first-of-type{ border-top:none; padding-top:8px; }
+  .feature-row.rev{ direction:rtl; }
+  .feature-row.rev > *{ direction:ltr; }
+  @media (max-width:820px){ .feature-row, .feature-row.rev{ grid-template-columns:1fr; direction:ltr; gap:24px; padding:36px 0; } }
+  .feature-index{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--brass); margin-bottom:12px; letter-spacing:0.08em; }
+  .feature-row h3{ font-size:25px; margin-bottom:12px; }
+  .feature-row p{ font-size:15px; color:var(--slate); line-height:1.65; margin:0 0 10px; }
+  .feature-benefit{ font-size:13.5px; color:var(--sage); font-weight:600; }
+  .feature-mock{
+    background:var(--ink-2); border:1px solid var(--line); border-radius:16px; padding:22px;
+  }
+  .feature-mock .mline{ display:flex; align-items:center; gap:10px; padding:9px 0; font-size:13.5px; color:var(--paper); }
+  .feature-mock .mline .ic{ width:22px; text-align:center; flex-shrink:0; }
+  .feature-mock .mline.dim{ color:var(--slate); }
+  .feature-mock .divider{ height:1px; background:var(--line); margin:6px 0; }
+
+  /* ---------- DEMO / ROI (functional section) ---------- */
+  .roi-hero{
+    background:linear-gradient(135deg, rgba(95,158,127,0.12), rgba(255,255,255,0.02));
+    border:1px solid rgba(95,158,127,0.3); border-radius:16px; padding:28px 30px; margin-bottom:36px;
+  }
+  .roi-hero-copy h3{ font-size:22px; color:var(--paper); margin:0 0 6px; }
+  .roi-hero-copy p{ font-size:14px; color:var(--slate); margin:0 0 20px; max-width:520px; line-height:1.5; font-family:'Inter',sans-serif; }
+  .roi-grid{ display:grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; gap:20px; align-items:end; }
+  @media (max-width:820px){ .roi-grid{ grid-template-columns:1fr; } }
+  .roi-field label{ display:block; font-size:11.5px; color:var(--slate); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em; font-family:'JetBrains Mono', monospace; }
+  .roi-field input{
+    width:100%; background:rgba(255,255,255,0.04); border:1px solid var(--line); color:var(--paper);
+    font-size:15px; padding:11px 14px; border-radius:8px; outline:none; font-family:'JetBrains Mono', monospace;
+  }
+  .roi-field input:focus{ border-color:var(--brass); }
+  .roi-result{ background:rgba(95,158,127,0.10); border:1px solid rgba(95,158,127,0.3); border-radius:10px; padding:14px 16px; }
+  .roi-result .num{ font-family:'JetBrains Mono', monospace; font-size:26px; font-weight:700; color:var(--sage); }
+  .roi-result .lbl{ font-size:11.5px; color:var(--slate); margin-top:4px; }
+  .roi-note{ font-size:12px; color:var(--slate); margin-top:16px; line-height:1.5; }
+
+  .demo-intro{ margin-bottom:26px; max-width:640px; }
+  .demo-intro h2{ font-size:clamp(26px, 3vw, 32px); margin:0 0 10px; }
+  .demo-intro p{ font-size:15px; color:var(--slate); line-height:1.55; margin:0; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; align-items:center; }
+  .controls input[type=text], .controls select{
+    background:var(--ink-2); border:1px solid var(--line); color:var(--paper);
+    font-family:'Inter', sans-serif; font-size:14px; padding:11px 14px; border-radius:8px; outline:none;
+  }
+  .controls input:focus, .controls select:focus{ border-color:var(--brass); }
+  .controls input[type=text]{ width:220px; }
+  .checkbox-label{
+    display:flex; align-items:center; gap:7px; font-size:13px; color:var(--slate);
+    background:var(--ink-2); border:1px solid var(--line); padding:11px 14px; border-radius:8px; cursor:pointer;
+  }
+  .checkbox-label input{ accent-color:var(--brass); }
+  .share-row{ margin-bottom:32px; }
+  .share-row input{
+    width:100%; max-width:520px; background:rgba(255,255,255,0.03); border:1px dashed var(--line);
+    color:var(--slate); font-family:'JetBrains Mono', monospace; font-size:12px; padding:9px 12px; border-radius:8px;
+  }
+
+  .grid{ display:grid; grid-template-columns: 1.15fr 1fr; gap:28px; }
+  @media (max-width:820px){ .grid{ grid-template-columns: 1fr; } }
+
+  .panel{ background:var(--ink-2); border:1px solid var(--line); border-radius:16px; padding:26px; position:relative; overflow:hidden; }
+  .panel h3.k{
+    font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--slate); margin:0 0 18px; font-weight:600;
+  }
+  .panel-hero{
+    border:1px solid rgba(201,151,62,0.4);
+    box-shadow:0 0 0 1px rgba(201,151,62,0.08), 0 16px 40px rgba(0,0,0,0.25);
+  }
+  .panel-hero .phone-stage{ min-height:280px; max-height:460px; }
+
+  .toast-stack{ position:absolute; top:14px; right:14px; display:flex; flex-direction:column; gap:8px; z-index:5; max-width:260px; }
+  .toast{
+    background:var(--ink); border:1px solid var(--brass); border-radius:10px; padding:10px 14px;
+    font-size:12.5px; line-height:1.4; box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    animation: toastIn 0.3s ease, toastOut 0.4s ease 2.6s forwards;
+  }
+  @keyframes toastIn{ from{opacity:0; transform:translateX(12px);} to{opacity:1; transform:translateX(0);} }
+  @keyframes toastOut{ to{opacity:0; transform:translateX(12px);} }
+
+  .phone-stage{
+    min-height:220px; max-height:380px; overflow-y:auto; display:flex; flex-direction:column;
+    justify-content:flex-start; gap:10px; padding-right:4px;
+  }
+  .phone-stage::-webkit-scrollbar{ width:6px; }
+  .phone-stage::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.15); border-radius:6px; }
+  .empty-state{ color:var(--slate); font-size:14px; text-align:center; padding:40px 10px; line-height:1.6; margin:auto; }
+  .call-card{
+    background:rgba(226,87,76,0.10); border:1px solid rgba(226,87,76,0.35); border-radius:12px; padding:16px 18px;
+    display:flex; align-items:center; gap:14px; animation:slideIn 0.35s ease; flex-shrink:0;
+  }
+  .call-icon{ width:38px;height:38px;border-radius:50%; background:var(--coral); display:flex;align-items:center;justify-content:center; flex-shrink:0; }
+  .call-text .who{ font-weight:600; font-size:14.5px; display:flex; align-items:center; gap:8px; }
+  .call-text .meta{ font-size:12.5px; color:var(--slate); margin-top:2px; }
+  .tag-afterhours{
+    font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+    background:rgba(226,87,76,0.22); color:var(--coral); padding:2px 7px; border-radius:6px;
+  }
+
+  .typing-card{
+    background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+    font-size:13.5px; color:var(--slate); display:flex; align-items:center; gap:10px;
+    animation:slideIn 0.35s ease; align-self:flex-start;
+  }
+  .dot{ width:6px;height:6px;border-radius:50%; background:var(--slate); animation:blink 1.1s infinite; }
+  .dot:nth-child(2){ animation-delay:0.2s; }
+  .dot:nth-child(3){ animation-delay:0.4s; }
+  @keyframes blink{ 0%,80%,100%{opacity:0.25;} 40%{opacity:1;} }
+
+  .msg{ font-size:14px; line-height:1.5; padding:12px 15px; max-width:82%; animation:slideIn 0.3s ease; flex-shrink:0; }
+  .msg-business{ background:rgba(255,255,255,0.06); color:var(--paper); border:1px solid var(--line); border-radius:4px 14px 14px 14px; align-self:flex-start; }
+  .msg-customer{ background:var(--brass); color:var(--ink); font-weight:500; border-radius:14px 14px 4px 14px; align-self:flex-end; }
+  .msg-agent{ background:rgba(226,87,76,0.12); border:1px solid rgba(226,87,76,0.4); color:var(--paper); border-radius:4px 14px 14px 14px; align-self:flex-start; }
+  .msg-system{
+    align-self:center; background:rgba(255,255,255,0.03); border:1px dashed var(--line); color:var(--slate);
+    font-size:11.5px; text-align:center; padding:6px 14px; border-radius:20px; max-width:100%;
+  }
+  @keyframes slideIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+
+  .quick-replies{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip{
+    background:rgba(255,255,255,0.05); border:1px solid var(--line); color:var(--paper); font-size:12.5px;
+    padding:8px 13px; border-radius:20px; cursor:pointer; transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .chip:hover{ border-color:var(--brass); background:rgba(201,151,62,0.10); }
+
+  .chat-input-row{ display:flex; gap:8px; margin-top:14px; }
+  .chat-input-row input{
+    flex:1; background:rgba(255,255,255,0.04); border:1px solid var(--line); color:var(--paper);
+    font-family:'Inter', sans-serif; font-size:13.5px; padding:11px 14px; border-radius:8px; outline:none;
+  }
+  .chat-input-row input:focus{ border-color:var(--brass); }
+  .lifecycle-row{ margin-top:12px; }
+
+  .stat-row{ display:flex; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+  .stat{ flex:1; min-width:120px; background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat .num{ font-family:'JetBrains Mono', monospace; font-size:22px; font-weight:600; }
+  .stat .lbl{ font-size:11px; color:var(--slate); margin-top:4px; line-height:1.3; }
+  .stat.win .num{ color:var(--sage); }
+  .stat.lose .num{ color:var(--coral); text-decoration:line-through; text-decoration-color:rgba(226,87,76,0.5); }
+
+  .funnel{
+    display:flex; align-items:stretch; gap:0; margin-bottom:24px; background:rgba(255,255,255,0.03);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .funnel-step{ flex:1; padding:12px 8px; text-align:center; border-right:1px solid var(--line); position:relative; }
+  .funnel-step:last-child{ border-right:none; }
+  .funnel-step .num{ font-family:'JetBrains Mono', monospace; font-size:19px; font-weight:600; color:var(--paper); }
+  .funnel-step .lbl{ font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); margin-top:3px; }
+
+  .agent-panel{
+    background:rgba(226,87,76,0.06); border:1px solid rgba(226,87,76,0.25); border-radius:10px;
+    padding:14px 16px; margin-bottom:20px;
+  }
+  .agent-panel-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .agent-panel-head .lbl{ font-size:12.5px; color:var(--paper); font-weight:600; }
+  .agent-panel-sub{ font-size:11.5px; color:var(--slate); margin-top:3px; }
+  .agent-input-row{ display:flex; gap:8px; margin-top:12px; }
+  .agent-input-row input{
+    flex:1; background:rgba(255,255,255,0.05); border:1px solid var(--line); color:var(--paper);
+    font-family:'Inter', sans-serif; font-size:13.5px; padding:10px 13px; border-radius:8px; outline:none;
+  }
+  .agent-input-row input:focus{ border-color:var(--coral); }
+
+  .gcal-card{
+    display:flex; gap:12px; align-items:flex-start; background:rgba(255,255,255,0.03);
+    border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:20px;
+  }
+  .gcal-icon{ width:34px; height:34px; border-radius:7px; background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .gcal-title{ font-size:13.5px; font-weight:600; }
+  .gcal-meta{ font-size:12px; color:var(--slate); margin-top:2px; }
+  .gcal-synced{
+    font-size:10.5px; font-weight:700; color:var(--sage); background:rgba(95,158,127,0.15);
+    padding:2px 8px; border-radius:6px; display:inline-block; margin-top:6px;
+  }
+  .gcal-empty{ font-size:13px; color:var(--slate); }
+
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  th{
+    text-align:left; font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--slate); padding:8px 8px; border-bottom:1px solid var(--line);
+  }
+  td{ padding:10px 8px; border-bottom:1px solid var(--line); color:var(--paper); }
+  .badge{ display:inline-block; font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .badge.replied{ background:rgba(201,151,62,0.18); color:var(--brass); }
+  .badge.booked{ background:rgba(95,158,127,0.18); color:var(--sage); }
+  .badge.cancelled{ background:rgba(226,87,76,0.18); color:var(--coral); }
+  .badge.reminded{ background:rgba(201,151,62,0.18); color:var(--brass); }
+  .badge.completed{ background:rgba(95,158,127,0.18); color:var(--sage); }
+  .badge.reviewed{ background:rgba(95,158,127,0.28); color:var(--sage); }
+  .badge.escalated{ background:rgba(226,87,76,0.18); color:var(--coral); }
+  .log-empty{ color:var(--slate); font-size:13.5px; padding:16px 4px; }
+  .log-foot{ display:flex; justify-content:flex-end; margin-top:12px; }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how-head{ text-align:center; max-width:560px; margin:0 auto 52px; }
+  .how-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
+  .how-head p{ font-size:15.5px; color:var(--slate); line-height:1.6; }
+  .how-row{ display:flex; align-items:flex-start; gap:0; overflow-x:auto; padding-bottom:8px; }
+  .how-step{ display:flex; flex-direction:column; align-items:center; text-align:center; min-width:160px; flex-shrink:0; }
+  .how-step .badge-num{
+    width:44px; height:44px; border-radius:12px; background:rgba(201,151,62,0.12); border:1px solid rgba(201,151,62,0.35);
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono', monospace; font-weight:700;
+    color:var(--brass); font-size:16px; margin-bottom:14px;
+  }
+  .how-step .t{ font-size:15px; font-weight:600; color:var(--paper); margin-bottom:6px; }
+  .how-step .d{ font-size:12.5px; color:var(--slate); line-height:1.5; max-width:150px; }
+  .how-arrow{ flex-shrink:0; width:52px; height:1px; background:var(--line); position:relative; margin:22px 6px 0; }
+  .how-arrow::after{
+    content:''; position:absolute; right:0; top:50%; transform:translateY(-50%);
+    border-left:6px solid var(--slate); border-top:4px solid transparent; border-bottom:4px solid transparent;
+  }
+  @media (max-width:760px){ .how-row{ flex-direction:column; align-items:flex-start; } .how-arrow{ width:1px; height:26px; margin:4px 0 4px 22px; } .how-arrow::after{ right:-3px; top:auto; bottom:0; transform:rotate(90deg); } }
+
+  /* ---------- INDUSTRIES ---------- */
+  .ind-head{ max-width:600px; margin-bottom:44px; }
+  .ind-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
+  .ind-head p{ font-size:15.5px; color:var(--slate); line-height:1.6; }
+  .ind-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  @media (max-width:820px){ .ind-grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:520px){ .ind-grid{ grid-template-columns:1fr; } }
+  .ind-card{
+    background:var(--ink-2); border:1px solid var(--line); border-radius:14px; padding:22px 20px;
+    transition:border-color 0.15s ease, transform 0.15s ease;
+  }
+  .ind-card:hover{ border-color:rgba(201,151,62,0.4); transform:translateY(-2px); }
+  .ind-card .ic{ font-size:22px; margin-bottom:12px; }
+  .ind-card .t{ font-size:15px; font-weight:600; color:var(--paper); }
+
+  /* ---------- RESULTS ---------- */
+  .results-inner{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; }
+  @media (max-width:820px){ .results-inner{ grid-template-columns:1fr; gap:28px; } }
+  .results-inner h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:14px; max-width:420px; }
+  .results-inner > div > p{ font-size:15.5px; color:var(--slate); line-height:1.6; max-width:420px; }
+  .results-list{ display:flex; flex-direction:column; gap:2px; }
+  .result-line{
+    display:flex; align-items:center; gap:14px; padding:16px 0; border-top:1px solid var(--line); font-size:16px; color:var(--paper);
+  }
+  .result-line:first-child{ border-top:none; }
+  .result-line .check{ color:var(--sage); font-size:16px; flex-shrink:0; }
+
+  /* ---------- FAQ ---------- */
+  .faq-head{ max-width:520px; margin-bottom:36px; }
+  .faq-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
+  .faq-list{ max-width:760px; }
+  .faq-item{ border-top:1px solid var(--line); }
+  .faq-item:last-child{ border-bottom:1px solid var(--line); }
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; color:var(--paper); cursor:pointer;
+    font-family:'Inter', sans-serif; font-size:16px; font-weight:600; padding:20px 4px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .faq-q .plus{ font-family:'JetBrains Mono', monospace; color:var(--brass); font-size:18px; flex-shrink:0; transition:transform 0.2s ease; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height 0.25s ease; }
+  .faq-item.open .faq-a{ max-height:200px; }
+  .faq-a p{ font-size:14.5px; color:var(--slate); line-height:1.65; padding:0 4px 20px; margin:0; max-width:640px; }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{ text-align:center; }
+  .final-cta h2{ font-size:clamp(30px, 4vw, 44px); margin-bottom:14px; }
+  .final-cta p{ font-size:16px; color:var(--slate); max-width:520px; margin:0 auto 32px; line-height:1.6; }
+  .final-cta-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:40px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-links{ display:flex; gap:22px; font-size:13.5px; color:var(--slate); flex-wrap:wrap; }
+  .footer-links a{ text-decoration:none; }
+  .footer-links a:hover{ color:var(--paper); }
+  .footer-note{ font-size:12.5px; color:var(--slate-dim); }
+
+  /* ---------- ADDED: language badge ---------- */
+  .lang-badge{
+    display:inline-flex; align-items:center; gap:10px; margin:0 0 22px; padding:8px 14px 8px 10px;
+    border-radius:999px; background:rgba(95,158,127,0.12); border:1px solid rgba(95,158,127,0.35);
+    font-size:14px; font-weight:600; color:var(--paper);
+  }
+  .lang-badge .flag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.06em; background:var(--sage); color:var(--ink); border-radius:999px; padding:3px 8px; font-weight:700; }
+  .hero-trial{ font-size:13px; color:var(--slate); margin-top:14px; }
+  .hero-trial strong{ color:var(--brass-soft); font-weight:600; }
+
+  /* ---------- ADDED: focus industries ---------- */
+  .trust-pill.main{ font-size:15px; font-weight:600; border-color:rgba(201,151,62,0.45); background:rgba(201,151,62,0.10); }
+  .trust-pill.minor{ font-size:12.5px; color:var(--slate); padding:6px 13px; }
+  .focus-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:28px; }
+  @media (max-width:760px){ .focus-grid{ grid-template-columns:1fr; } }
+  .focus-card{ background:linear-gradient(165deg, var(--ink-3), var(--ink-2)); border:1px solid rgba(201,151,62,0.35); border-radius:16px; padding:26px; }
+  .focus-card .ic{ font-size:28px; margin-bottom:12px; }
+  .focus-card .t{ font-family:'Fraunces', serif; font-size:21px; font-weight:600; margin-bottom:12px; }
+  .focus-card ul{ margin:0; padding-left:18px; color:var(--slate); font-size:14.5px; line-height:1.75; }
+  .also-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .also-row .lbl{ font-size:12.5px; color:var(--slate-dim); margin-right:4px; font-family:'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:0.06em; }
+
+  /* ---------- ADDED: pricing ---------- */
+  .price-head{ max-width:600px; margin-bottom:40px; }
+  .price-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
+  .price-head p{ font-size:15.5px; color:var(--slate); line-height:1.6; }
+  .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px){ .price-grid{ grid-template-columns:1fr; } }
+  .price-card{ background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .price-card .k{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); margin-bottom:12px; }
+  .price-card .amt{ font-family:'Fraunces', serif; font-size:34px; font-weight:600; }
+  .price-card .amt small{ font-family:'Inter', sans-serif; font-size:14px; color:var(--slate); font-weight:500; }
+  .price-card .from{ font-size:13px; color:var(--slate); margin-bottom:4px; }
+  .price-card ul{ margin:18px 0 0; padding-left:18px; color:var(--slate); font-size:14.5px; line-height:1.8; }
+  .trial-banner{ margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; background:rgba(95,158,127,0.10); border:1px solid rgba(95,158,127,0.35); border-radius:16px; padding:22px 26px; }
+  .trial-banner .t{ font-family:'Fraunces', serif; font-size:21px; font-weight:600; }
+  .trial-banner .d{ font-size:14px; color:var(--slate); margin-top:4px; }
+  .price-note{ font-size:12.5px; color:var(--slate-dim); margin-top:14px; }
+
+  /* ---------- ADDED: privacy + WhatsApp float ---------- */
+  .privacy-note{ font-size:12.5px; color:var(--slate-dim); line-height:1.6; max-width:760px; }
+  .privacy-note strong{ color:var(--slate); }
+  .wa-float{
+    position:fixed; right:20px; bottom:20px; z-index:60; display:flex; align-items:center; gap:10px;
+    background:#25D366; color:#0b2a17; text-decoration:none; font-weight:700; font-size:14px;
+    padding:12px 18px 12px 14px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition:transform 0.15s ease;
+  }
+  .wa-float:hover{ transform:translateY(-2px); }
+  .wa-float svg{ width:24px; height:24px; flex-shrink:0; }
+  @media (max-width:520px){ .wa-float span{ display:none; } .wa-float{ padding:14px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="mark"></span>Buildifo</div>
+    <div class="nav-links">
+      <a href="#features">Product</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#industries">Who it's for</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener" class="btn small">Free 7-day trial</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">AI Receptionist for Clinics &amp; Dental Practices</div>
+      <h1>They called.<br>You never missed <em>the opportunity.</em></h1>
+      <div class="lang-badge"><span class="flag">اردو + EN</span>Speaks Urdu &amp; English with your patients</div>
+      <p class="sub">An AI receptionist for your clinic that picks up patient calls, books appointments, answers questions about fees and doctor timings, and hands urgent cases to your staff, day or night.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener" class="btn">Start free 7-day trial</a>
+        <a href="#demo" class="btn on-dark">Try Live Demo</a>
+      </div>
+      <div class="hero-trial"><strong>Free for 7 days.</strong> We set it up for your clinic. No payment until you decide to keep it.</div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="hero-card-head"><span class="live-dot"></span>Live call, start to finish</div>
+      <div class="mock-step done"><div class="num">📞</div><div class="txt"><div class="t">Incoming call</div><div class="d">Front desk busy with a patient</div></div></div>
+      <div class="mock-connector"></div>
+      <div class="mock-step done"><div class="num">🤖</div><div class="txt"><div class="t">AI answers in Urdu or English</div><div class="d">Understands the request, offers open slots</div></div></div>
+      <div class="mock-connector"></div>
+      <div class="mock-step done"><div class="num">📅</div><div class="txt"><div class="t">Appointment booked</div><div class="d">Synced straight to the calendar</div></div></div>
+      <div class="mock-connector"></div>
+      <div class="mock-step done"><div class="num">✅</div><div class="txt"><div class="t">Confirmation sent</div><div class="d">Patient gets a WhatsApp/SMS, you get notified</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust reveal">
+  <div class="wrap">
+    <div class="trust-label">Built for</div>
+    <div class="trust-row">
+      <span class="trust-pill main">🏥 Clinics</span>
+      <span class="trust-pill main">🦷 Dental practices</span>
+      <span class="trust-pill main">🩺 Specialist doctors</span>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap problem-inner reveal">
+    <h2>Every missed call is a missed patient.</h2>
+    <p>Your receptionist is checking in a patient, the line is busy, or the clinic is closed for the night. A new patient calls once, nobody picks up, and they call the next clinic on Google Maps.</p>
+    <p>Buildifo picks up those calls in Urdu or English, books the appointment, and tells your staff, so that call becomes a booked patient instead of a lost one.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="how-head reveal" style="margin-bottom:8px;">
+      <div class="eyebrow" style="text-align:center;">What it does</div>
+      <h2>Six jobs, handled automatically</h2>
+      <p>Everything a great front-desk hire would do — answering, qualifying, booking, and knowing when to hand off.</p>
+    </div>
+
+    <div class="feature-row reveal">
+      <div>
+        <div class="feature-index">01 / 06</div>
+        <h3>24/7 Call Answering</h3>
+        <p>Calls get picked up when your front desk can't: busy hours, prayer and lunch breaks, evenings, Sundays and Eid holidays.</p>
+        <div class="feature-benefit">Benefit: fewer patients lost to an unanswered phone.</div>
+      </div>
+      <div class="feature-mock">
+        <div class="mline"><span class="ic">📞</span> Incoming call — 9:42 PM</div>
+        <div class="divider"></div>
+        <div class="mline"><span class="ic">🤖</span> Answered by AI</div>
+        <div class="mline dim"><span class="ic">💬</span> "Assalam-o-Alaikum! Aap ki kya madad kar sakti hoon?"</div>
+      </div>
+    </div>
+
+    <div class="feature-row rev reveal">
+      <div>
+        <div class="feature-index">02 / 06</div>
+        <h3>Appointment Scheduling</h3>
+        <p>The AI checks the doctor's availability and books the slot the patient wants, no back-and-forth.</p>
+        <div class="feature-benefit">Benefit: appointments fill themselves in.</div>
+      </div>
+      <div class="feature-mock">
+        <div class="mline"><span class="ic">📅</span> Tomorrow, 11:00 AM — open</div>
+        <div class="mline"><span class="ic">📅</span> Tomorrow, 6:00 PM — open</div>
+        <div class="divider"></div>
+        <div class="mline"><span class="ic">✅</span> Booked for 6:00 PM</div>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div>
+        <div class="feature-index">03 / 06</div>
+        <h3>Lead Qualification</h3>
+        <p>Asks the right questions upfront (new or returning patient, what the problem is, how urgent), so your staff know who is coming and why.</p>
+        <div class="feature-benefit">Benefit: fewer wasted callbacks.</div>
+      </div>
+      <div class="feature-mock">
+        <div class="mline"><span class="ic">💬</span> "Is this your first visit with us?"</div>
+        <div class="mline"><span class="ic">💬</span> "What's bringing you in?"</div>
+        <div class="divider"></div>
+        <div class="mline"><span class="ic">🏷️</span> Tagged: new patient, urgent</div>
+      </div>
+    </div>
+
+    <div class="feature-row rev reveal">
+      <div>
+        <div class="feature-index">04 / 06</div>
+        <h3>FAQ Responses</h3>
+        <p>Doctor timings, consultation fees, location, parking: the questions your staff answer again and again every day, answered for them.</p>
+        <div class="feature-benefit">Benefit: staff stop repeating themselves.</div>
+      </div>
+      <div class="feature-mock">
+        <div class="mline"><span class="ic">❓</span> "Doctor sahib kab baithtay hain?"</div>
+        <div class="mline dim"><span class="ic">🤖</span> "Mon–Sat, 11am–2pm aur 6pm–9pm"</div>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div>
+        <div class="feature-index">05 / 06</div>
+        <h3>CRM Integration</h3>
+        <p>Every call, booking, and note lands in your existing calendar and lead log automatically.</p>
+        <div class="feature-benefit">Benefit: no manual data entry.</div>
+      </div>
+      <div class="feature-mock">
+        <div class="mline"><span class="ic">🔄</span> Lead created</div>
+        <div class="mline"><span class="ic">🔄</span> Calendar synced</div>
+        <div class="mline"><span class="ic">🔄</span> Status updated</div>
+      </div>
+    </div>
+
+    <div class="feature-row rev reveal">
+      <div>
+        <div class="feature-index">06 / 06</div>
+        <h3>Human Transfer</h3>
+        <p>Emergencies, complaints, and anything medical or sensitive get passed to a real person on your team. The AI never gives medical advice.</p>
+        <div class="feature-benefit">Benefit: nothing sensitive gets mishandled.</div>
+      </div>
+      <div class="feature-mock">
+        <div class="mline"><span class="ic">⚠️</span> Complaint detected</div>
+        <div class="divider"></div>
+        <div class="mline"><span class="ic">🚨</span> Escalated to owner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="roi-hero reveal">
+      <div class="roi-hero-copy">
+        <h3>What missed calls are costing you</h3>
+        <p>Plug in your own clinic's numbers to see what unanswered calls could be worth each month.</p>
+      </div>
+      <div class="roi-grid">
+        <div class="roi-field">
+          <label>Avg. revenue per patient visit (PKR)</label>
+          <input type="number" id="roiTicket" value="3000" min="0" step="500" oninput="calcROI()">
+        </div>
+        <div class="roi-field">
+          <label>Missed calls / month</label>
+          <input type="number" id="roiCalls" value="40" min="0" oninput="calcROI()">
+        </div>
+        <div class="roi-field">
+          <label>% that would book</label>
+          <input type="number" id="roiRate" value="25" min="0" max="100" oninput="calcROI()">
+        </div>
+        <div class="roi-result">
+          <div class="num" id="roiOutput">PKR 30,000/mo</div>
+          <div class="lbl">Estimated revenue from calls that would otherwise go unanswered</div>
+        </div>
+      </div>
+      <div class="roi-note">Rough estimate for illustration only. Change any of the three numbers to match your clinic; the result is simply visits × missed calls × the booking % you enter.</div>
+    </div>
+
+    <div class="demo-intro reveal">
+      <div class="eyebrow">Live demo</div>
+      <h2>See it answer, in real time</h2>
+      <p>Set up a business below, then start a demo call. Reply as the customer on the left — watch the AI qualify, book, and sync the appointment on the right, live.</p>
+    </div>
+
+    <div class="controls">
+      <input id="bizName" type="text" placeholder="Business name" value="Bright Smile Dental" oninput="syncShareLink()">
+      <select id="bizType" onchange="resetDemo(); syncShareLink();">
+        <option value="dental">Dental practice</option>
+        <option value="salon">Hair salon</option>
+        <option value="restaurant">Restaurant</option>
+        <option value="realestate">Real estate agent</option>
+        <option value="gym">Gym / studio</option>
+      </select>
+      <label class="checkbox-label"><input type="checkbox" id="afterHours"> Simulate after-hours call</label>
+      <button class="btn" id="simulateBtn" onclick="simulateCall()">Start demo call</button>
+      <button class="btn ghost" onclick="resetDemo()">Reset</button>
+    </div>
+    <div class="share-row">
+      <input id="shareLink" type="text" readonly onclick="this.select()">
+    </div>
+
+    <div class="grid">
+      <div class="panel panel-hero">
+        <h3 class="k">What the customer experiences</h3>
+        <div class="phone-stage" id="phoneStage">
+          <div class="empty-state">Nothing yet — click "Start demo call" above.</div>
+        </div>
+        <div class="quick-replies" id="quickReplies"></div>
+        <div class="chat-input-row" id="chatInputRow" style="display:none;">
+          <input id="chatInput" type="text" placeholder="Type as the customer..." onkeydown="if(event.key==='Enter')sendCustomerMessage()">
+          <button class="btn small" onclick="sendCustomerMessage()">Send</button>
+        </div>
+        <div class="lifecycle-row" id="lifecycleRow" style="display:none;">
+          <button class="btn outline small" id="lifecycleBtn" onclick="advanceLifecycle()"></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toast-stack" id="toastStack"></div>
+        <h3 class="k">What the business owner sees</h3>
+
+        <div class="agent-panel">
+          <div class="agent-panel-head">
+            <div>
+              <div class="lbl">Live agent takeover</div>
+              <div class="agent-panel-sub">Jump in and reply as a real person any time — the AI pauses while you're active.</div>
+            </div>
+            <button class="btn small" id="agentToggleBtn" onclick="toggleAgentMode()">Take over chat</button>
+          </div>
+          <div class="agent-input-row" id="agentInputRow" style="display:none;">
+            <input id="agentInput" type="text" placeholder="Type as the human agent..." onkeydown="if(event.key==='Enter')sendAgentMessage()">
+            <button class="btn small" onclick="sendAgentMessage()">Send</button>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat lose"><div class="num">No answer</div><div class="lbl">What a missed call gets today</div></div>
+          <div class="stat win"><div class="num" id="yourAvg">—</div><div class="lbl">This system's response time</div></div>
+        </div>
+
+        <div class="funnel" id="funnel">
+          <div class="funnel-step"><div class="num" id="fMissed">0</div><div class="lbl">Missed</div></div>
+          <div class="funnel-step"><div class="num" id="fReplied">0</div><div class="lbl">Replied</div></div>
+          <div class="funnel-step"><div class="num" id="fBooked">0</div><div class="lbl">Booked</div></div>
+          <div class="funnel-step"><div class="num" id="fCompleted">0</div><div class="lbl">Completed</div></div>
+          <div class="funnel-step"><div class="num" id="fReviewed">0</div><div class="lbl">Reviewed</div></div>
+        </div>
+
+        <h3 class="k">Google Calendar <span style="font-weight:400; text-transform:none; letter-spacing:0;">(simulated)</span></h3>
+        <div id="gcalSection">
+          <div class="gcal-empty">No appointments booked yet — synced events will appear here.</div>
+        </div>
+
+        <h3 class="k" style="margin-top:6px;">Lead log</h3>
+        <table id="logTable">
+          <thead><tr><th>Time</th><th>Phone</th><th>Status</th><th>Appt</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+        <div class="log-empty" id="logEmpty">No leads logged yet.</div>
+        <div class="log-foot"><button class="btn ghost small" onclick="exportCSV()">Export CSV</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="wrap">
+    <div class="how-head reveal">
+      <div class="eyebrow" style="text-align:center;">How it works</div>
+      <h2>From ring to booked in four steps</h2>
+      <p>No scripts to write, no team to retrain. The flow runs itself.</p>
+    </div>
+    <div class="how-row reveal">
+      <div class="how-step"><div class="badge-num">01</div><div class="t">Patient calls</div><div class="d">Any time, any day, including after the clinic closes.</div></div>
+      <div class="how-arrow"></div>
+      <div class="how-step"><div class="badge-num">02</div><div class="t">AI understands</div><div class="d">Listens in Urdu or English, asks the right follow-ups.</div></div>
+      <div class="how-arrow"></div>
+      <div class="how-step"><div class="badge-num">03</div><div class="t">Books appointment</div><div class="d">Checks real availability and confirms a time on the spot.</div></div>
+      <div class="how-arrow"></div>
+      <div class="how-step"><div class="badge-num">04</div><div class="t">Your clinic gets notified</div><div class="d">Appointment list and patient log update automatically.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="ind-head reveal">
+      <div class="eyebrow">Who it's for</div>
+      <h2>Made for clinics and dental practices</h2>
+      <p>Where every unanswered call is a patient who books somewhere else.</p>
+    </div>
+    <div class="focus-grid reveal">
+      <div class="focus-card">
+        <div class="ic">🏥</div>
+        <div class="t">Clinics &amp; specialist doctors</div>
+        <ul>
+          <li>Books consultations around each doctor's timings</li>
+          <li>Answers fee, location and timing questions in Urdu or English</li>
+          <li>Passes emergencies straight to your staff</li>
+        </ul>
+      </div>
+      <div class="focus-card">
+        <div class="ic">🦷</div>
+        <div class="t">Dental practices</div>
+        <ul>
+          <li>Books checkups, cleanings and follow-up visits</li>
+          <li>Sends appointment reminders to cut no-shows</li>
+          <li>Flags patients in pain as urgent for the dentist</li>
+        </ul>
+      </div>
+    </div>
+    <div class="also-row reveal">
+      <span class="lbl">Also works for</span>
+      <span class="trust-pill minor">Salons</span>
+      <span class="trust-pill minor">Restaurants</span>
+      <span class="trust-pill minor">Real estate</span>
+      <span class="trust-pill minor">Gyms</span>
+      <span class="trust-pill minor">Law firms</span>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap results-inner">
+    <div class="reveal">
+      <div class="eyebrow">Outcomes</div>
+      <h2>What actually changes</h2>
+      <p>Not a dashboard full of vanity numbers — just what it does for the day-to-day.</p>
+    </div>
+    <div class="results-list reveal">
+      <div class="result-line"><span class="check">✓</span>Catch the calls your front desk can't pick up.</div>
+      <div class="result-line"><span class="check">✓</span>Reduce repetitive phone calls.</div>
+      <div class="result-line"><span class="check">✓</span>Free your staff to focus on patients in front of them.</div>
+      <div class="result-line"><span class="check">✓</span>Book appointments automatically, day or night.</div>
+      <div class="result-line"><span class="check">✓</span>Patients hear the same polite answer, in Urdu or English, every call.</div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="price-head reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple pricing for clinics</h2>
+      <p>A one-time setup for your clinic, then a monthly fee. Try it free for 7 days first.</p>
+    </div>
+    <div class="price-grid reveal">
+      <div class="price-card">
+        <div class="k">One-time setup</div>
+        <div class="from">from</div>
+        <div class="amt">PKR 30,000</div>
+        <ul>
+          <li>AI set up with your doctors, timings, services and fees</li>
+          <li>Urdu &amp; English greeting and script for your clinic</li>
+          <li>Connected to your appointment calendar</li>
+          <li>Call transfer to your staff for urgent cases</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="k">Monthly</div>
+        <div class="from">from</div>
+        <div class="amt">PKR 10,000 <small>/ month</small></div>
+        <ul>
+          <li>AI receptionist answering 24/7</li>
+          <li>Appointment booking and reminders</li>
+          <li>Call log of every patient who called</li>
+          <li>Changes to timings, fees and script whenever you need</li>
+        </ul>
+      </div>
+    </div>
+    <div class="trial-banner reveal">
+      <div>
+        <div class="t">Free 7-day trial</div>
+        <div class="d">We set it up for your clinic and you try it for a week. Pay nothing unless you decide to keep it.</div>
+      </div>
+      <a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener" class="btn">Start on WhatsApp</a>
+    </div>
+    <div class="price-note">Final monthly price depends on how many calls your clinic gets. We'll confirm it with you before the trial ends.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Does it speak Urdu? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. It talks to patients in Urdu or English, and can switch to whichever language the caller uses.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I customize the AI? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. The greeting, doctor timings, fees, services, and booking rules are all set up around your clinic before it goes live.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can it transfer calls? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Emergencies, complaints, or anything the AI isn't confident handling get passed to a real person on your team.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can it connect with my appointment system? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Bookings and call details can go into Google Calendar or a shared sheet. If you use clinic software, tell us which one and we'll check during setup.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I get started? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Message us on WhatsApp. Share your doctors' timings, services and fees, we set it up, and you get a free 7-day trial before you pay anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How much does it cost? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Setup starts from PKR 30,000 one time, and the monthly fee starts from PKR 10,000, depending on your call volume. See <a href="#pricing">Pricing</a>.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can it answer after business hours? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes, and that's often where it matters most. Evenings, Sundays and holidays are covered by default.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap reveal">
+    <h2>Try it free at your clinic for 7 days.</h2>
+    <p>Message us on WhatsApp. We'll set it up with your doctors' timings and fees, in Urdu and English, and you pay nothing unless you keep it.</p>
+    <div class="final-cta-btns">
+      <a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener" class="btn">Start free trial on WhatsApp</a>
+      <a href="#demo" class="btn on-dark">Try Live Demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo"><span class="mark"></span>Buildifo</div>
+    <div class="footer-links">
+      <a href="#features">Product</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener">Contact (WhatsApp)</a>
+    </div>
+  </div>
+  <div class="wrap privacy-note" id="privacy" style="margin-top:22px;"><strong>Privacy.</strong> Patient names, numbers and appointment details collected by Buildifo are used only to run your clinic's receptionist. We don't sell or share them with anyone, and you can ask us to delete your clinic's data at any time.</div>
+  <div class="wrap footer-note" style="margin-top:12px;">The live demo on this page is a simulation: no real calls, texts, or calendar events are sent.</div>
+</footer>
+
+<!-- Floating WhatsApp button -->
+<a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener" class="wa-float" aria-label="Chat with Buildifo on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0b2a17" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.27-1.6a12.1 12.1 0 0 0 3.77.6C22.66 28 28 22.64 28 16.03 28 9.42 22.66 3 16.04 3Zm0 22.86c-1.2 0-2.38-.2-3.5-.6l-.25-.09-4.91.95.98-4.73-.17-.27a9.86 9.86 0 0 1-1.53-5.15c0-5.47 4.47-9.92 9.98-9.92 5.5 0 9.97 4.45 9.97 9.92 0 5.68-4.47 9.89-10.57 9.89Zm5.47-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<script>
+// ======================================================================
+// BUILDIFO WHATSAPP NUMBER: replace the X's below with your number.
+// Country code + number, digits only, no "+", spaces or leading 0.
+// Example: 03001234567  ->  923001234567
+// Every WhatsApp button on the page uses this one setting.
+// ======================================================================
+const WHATSAPP_NUMBER = '923237460391';
+const WHATSAPP_MESSAGE = "Assalam-o-Alaikum! I'd like the free 7-day trial of Buildifo's AI receptionist for my clinic.";
+document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+});
+
+const copy = {
+  dental:      { reply:(b)=>`Assalam-o-Alaikum! Sorry we missed your call at ${b} 🦷 Are you looking to book a checkup or cleaning, or is this urgent? Reply here and we'll get you an appointment.`, prefix:'+92 300', bookLabel:'Book a checkup', hours:(b)=>`We're open Mon–Sat, 11am–2pm and 6pm–9pm. Closed on Sundays.`, price:(b)=>`A checkup is PKR 1,500 and scaling/cleaning is PKR 3,000–5,000. The dentist will confirm after examining you.`, slots:['Tomorrow 11am','Tomorrow 6pm','Tomorrow 8pm'], askVerb:'cleaning', noun:'appointment' },
+  salon:       { reply:(b)=>`Hey! Sorry we missed you at ${b} 💇 Want to grab a spot this week? Just reply and we'll lock it in.`, prefix:'+92 321', bookLabel:'Book an appointment', hours:(b)=>`We're open Tue–Sun, 11am–8pm. Closed Mondays.`, price:(b)=>`Haircuts start at PKR 1,500, and colour starts at PKR 6,000 depending on length and technique.`, slots:['Tomorrow 11am','Tomorrow 2pm','Tomorrow 5pm'], askVerb:'appointment', noun:'appointment' },
+  restaurant:  { reply:(b)=>`Hi, sorry we missed your call — this is ${b}! Looking to book a table or place an order? Reply here and we'll take care of it.`, prefix:'+92 333', bookLabel:'Book a table', hours:(b)=>`We're open daily, 12pm–12am. Kitchen closes at 11:30pm.`, price:(b)=>`Most mains are PKR 1,200–2,800, and we have a set dinner deal most evenings.`, slots:['6:00pm','7:30pm','8:45pm'], askVerb:'table', noun:'reservation' },
+  realestate:  { reply:(b)=>`Hi! This is ${b} — sorry I missed your call. Looking to book a showing or ask about a listing? Reply here and I'll get right back to you.`, prefix:'+92 345', bookLabel:'Book a showing', hours:(b)=>`I'm generally reachable 8am–7pm daily, happy to work around your schedule too.`, price:(b)=>`There's no cost to you as a buyer — I'm happy to walk you through how it works.`, slots:['Tomorrow 10am','Tomorrow 1pm','Tomorrow 4pm'], askVerb:'showing', noun:'showing' },
+  gym:         { reply:(b)=>`Hey! Sorry we missed you at ${b} 💪 Want to book a free trial class or ask about membership? Reply here and we'll set it up.`, prefix:'+92 312', bookLabel:'Book a trial class', hours:(b)=>`We're open 6am–11pm every day, with ladies' timings 11am–3pm.`, price:(b)=>`Memberships start at PKR 5,000/month, and we also offer a free trial class.`, slots:['Tomorrow 9am','Tomorrow 12pm','Tomorrow 6pm'], askVerb:'trial class', noun:'trial class' }
+};
+
+let leadCount = 0, bookedCount = 0, completedCount = 0, reviewedCount = 0, busy = false;
+let conv = { step:'idle', biz:'', type:'dental', phone:'', rowStatus:null, rowAppt:null, apptTime:null, agentMode:false };
+let leadRows = [];
+
+function randPhone(prefix){
+  const n = () => Math.floor(Math.random()*900+100);
+  return `${prefix} ${n()}-${Math.floor(Math.random()*9000+1000)}`;
+}
+function scrollStage(){ const s=document.getElementById('phoneStage'); s.scrollTop=s.scrollHeight; }
+
+function addBubble(role, text){
+  const stage = document.getElementById('phoneStage');
+  const empty = stage.querySelector('.empty-state');
+  if(empty) empty.remove();
+  const msg = document.createElement('div');
+  msg.className = 'msg ' + (role === 'business' ? 'msg-business' : role === 'agent' ? 'msg-agent' : role === 'system' ? 'msg-system' : 'msg-customer');
+  msg.textContent = role === 'agent' ? `👤 Agent: ${text}` : text;
+  stage.appendChild(msg);
+  scrollStage();
+}
+
+function showToast(text){
+  const stack = document.getElementById('toastStack');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = text;
+  stack.appendChild(t);
+  setTimeout(() => t.remove(), 3100);
+}
+
+function updateFunnel(){
+  document.getElementById('fMissed').textContent = leadCount;
+  document.getElementById('fReplied').textContent = leadCount;
+  document.getElementById('fBooked').textContent = bookedCount;
+  document.getElementById('fCompleted').textContent = completedCount;
+  document.getElementById('fReviewed').textContent = reviewedCount;
+}
+
+function setQuickReplies(options){
+  const qr = document.getElementById('quickReplies');
+  qr.innerHTML = '';
+  options.forEach(opt => {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.textContent = opt;
+    chip.onclick = () => { document.getElementById('chatInput').value = opt; sendCustomerMessage(); };
+    qr.appendChild(chip);
+  });
+}
+
+function classifySeverity(text){
+  const t = text.toLowerCase();
+  if(/unsafe|hurt|in pain|rude|unprofessional|never again|worst|disgusting|terrible|awful|yelled|discriminat|bleeding|injur|sick|allerg/.test(t)) return 'severe';
+  return 'mild';
+}
+
+function classifyIntent(text){
+  const t = text.toLowerCase();
+  if(/\b(complaint|unhappy|angry|upset|terrible|awful|refund|manager|disappointed|not happy)\b/.test(t)) return 'complaint';
+  if(/\b(thank|thanks|thx|appreciate|great|awesome|perfect|sounds good|got it|cool|nice)\b/.test(t)) return 'thanks';
+  if(/\b(cancel|can't make it|cant make it|won't be able|wont be able)\b/.test(t)) return 'cancel';
+  if(/\b(reschedul|change (the|my) time|different time|move (it|my appointment))\b/.test(t)) return 'reschedule';
+  if(/\b(book|appointment|schedule|table|showing|class|cleaning|yes|sure|sounds good)\b/.test(t)) return 'book';
+  if(/\b(hour|open|close|when are you)\b/.test(t)) return 'hours';
+  if(/\b(cost|price|how much|fee|fees|charges|rs|pkr|kitna|kitne|kitni)\b/.test(t)) return 'price';
+  if(/\b(where|address|location|park|parking)\b/.test(t)) return 'location';
+  return 'fallback';
+}
+
+function simulateCall(){
+  if(busy) return;
+  busy = true;
+  document.getElementById('simulateBtn').disabled = true;
+
+  const biz = document.getElementById('bizName').value.trim() || 'Your Business';
+  const type = document.getElementById('bizType').value;
+  const afterHours = document.getElementById('afterHours').checked;
+  conv = { step:'awaiting_intent', biz, type, phone: randPhone(copy[type].prefix), rowStatus:null, rowAppt:null, apptTime:null, agentMode:false };
+  setAgentModeUI(false);
+
+  const stage = document.getElementById('phoneStage');
+  stage.innerHTML = '';
+  document.getElementById('quickReplies').innerHTML = '';
+  document.getElementById('chatInputRow').style.display = 'none';
+  document.getElementById('lifecycleRow').style.display = 'none';
+
+  const metaText = afterHours ? '9:42 PM · Sunday' : 'just now';
+  const callCard = document.createElement('div');
+  callCard.className = 'call-card';
+  callCard.innerHTML = `
+    <div class="call-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="call-text">
+      <div class="who">Missed call from ${conv.phone} ${afterHours ? '<span class="tag-afterhours">After hours</span>' : ''}</div>
+      <div class="meta">${metaText} · ${biz}</div>
+    </div>`;
+  stage.appendChild(callCard);
+
+  showToast(afterHours ? `📵 After-hours call from ${conv.phone} — AI responded anyway` : `📞 Missed call from ${conv.phone}`);
+
+  setTimeout(() => {
+    const typing = document.createElement('div');
+    typing.className = 'typing-card';
+    typing.id = 'typingIndicator';
+    typing.innerHTML = `AI drafting reply <span class="dot"></span><span class="dot"></span><span class="dot"></span>`;
+    stage.appendChild(typing);
+    scrollStage();
+  }, 700);
+
+  setTimeout(() => {
+    const typingEl = document.getElementById('typingIndicator');
+    if(typingEl) typingEl.remove();
+
+    const responseSeconds = (Math.random()*4 + 9).toFixed(1);
+    addBubble('business', copy[type].reply(biz));
+
+    leadCount++;
+    document.getElementById('yourAvg').textContent = `${responseSeconds}s`;
+    updateFunnel();
+    showToast(`🤖 Auto-replied in ${responseSeconds}s`);
+
+    const logBody = document.getElementById('logBody');
+    const row = document.createElement('tr');
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    const statusTd = document.createElement('td');
+    statusTd.innerHTML = '<span class="badge replied">Auto-replied</span>';
+    const apptTd = document.createElement('td');
+    apptTd.textContent = '—';
+    row.innerHTML = `<td>${timeStr}</td><td>${conv.phone}</td>`;
+    row.appendChild(statusTd);
+    row.appendChild(apptTd);
+    logBody.prepend(row);
+    document.getElementById('logEmpty').style.display = 'none';
+    conv.rowStatus = statusTd;
+    conv.rowAppt = apptTd;
+    leadRows.push({ time: timeStr, phone: conv.phone, status: 'Auto-replied', appt: '—' });
+
+    document.getElementById('chatInputRow').style.display = 'flex';
+    setQuickReplies([copy[type].bookLabel, 'What are your hours?', 'How much does it cost?']);
+
+    busy = false;
+    document.getElementById('simulateBtn').disabled = false;
+  }, 2000);
+}
+
+function sendCustomerMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text || conv.step === 'idle') return;
+  input.value = '';
+  addBubble('customer', text);
+  document.getElementById('quickReplies').innerHTML = '';
+
+  if(conv.agentMode){
+    // AI is paused — a human is handling this conversation, so just wait for the agent to reply.
+    return;
+  }
+
+  const typing = document.createElement('div');
+  typing.className = 'typing-card';
+  typing.id = 'typingIndicator2';
+  typing.innerHTML = `AI typing <span class="dot"></span><span class="dot"></span><span class="dot"></span>`;
+  document.getElementById('phoneStage').appendChild(typing);
+  scrollStage();
+
+  setTimeout(() => handleCustomerMessage(text), 1000 + Math.random()*500);
+}
+
+function setAgentModeUI(on){
+  const btn = document.getElementById('agentToggleBtn');
+  const row = document.getElementById('agentInputRow');
+  if(on){
+    btn.textContent = 'Hand back to AI';
+    btn.classList.add('outline');
+    row.style.display = 'flex';
+  } else {
+    btn.textContent = 'Take over chat';
+    btn.classList.remove('outline');
+    row.style.display = 'none';
+  }
+}
+
+function toggleAgentMode(){
+  if(conv.step === 'idle'){ showToast('Simulate a missed call first'); return; }
+  conv.agentMode = !conv.agentMode;
+  setAgentModeUI(conv.agentMode);
+  if(conv.agentMode){
+    addBubble('system', 'A live agent has joined the conversation');
+    showToast('👤 You are now replying live as the agent');
+    document.getElementById('quickReplies').innerHTML = '';
+  } else {
+    addBubble('system', 'AI has resumed the conversation');
+    showToast('🤖 Handed back to AI');
+  }
+}
+
+function sendAgentMessage(){
+  const input = document.getElementById('agentInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  addBubble('agent', text);
+}
+
+function updateRowInLog(status, appt){
+  if(conv.rowStatus) conv.rowStatus.innerHTML = status;
+  if(conv.rowAppt && appt !== undefined) conv.rowAppt.textContent = appt;
+}
+
+function renderGoogleCalendarEvent(timeText){
+  const section = document.getElementById('gcalSection');
+  section.innerHTML = `
+    <div class="gcal-card">
+      <div class="gcal-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="#fff" stroke="#4285F4" stroke-width="1.5"/><rect x="3" y="4" width="18" height="5" fill="#4285F4"/><text x="12" y="17" font-size="8" text-anchor="middle" fill="#4285F4" font-family="Arial" font-weight="bold">31</text></svg>
+      </div>
+      <div>
+        <div class="gcal-title">${conv.noun ? '' : ''}${copy[conv.type].noun.charAt(0).toUpperCase()+copy[conv.type].noun.slice(1)} — ${conv.biz}</div>
+        <div class="gcal-meta">${timeText}</div>
+        <div class="gcal-synced">✓ Synced to Google Calendar</div>
+      </div>
+    </div>`;
+}
+
+function confirmBooking(cfg, timeText){
+  conv.apptTime = timeText;
+  addBubble('business', `Perfect — you're booked for ${timeText} at ${conv.biz}. We'll send a reminder beforehand. Reply CANCEL anytime if plans change, or ask me anything else.`);
+  conv.step = 'post_booking';
+  bookedCount++;
+  updateFunnel();
+  showToast(`📅 New booking — ${timeText}`);
+  updateRowInLog('<span class="badge booked">Booked</span>', timeText);
+  renderGoogleCalendarEvent(timeText);
+  setQuickReplies(['Thank you!', 'What are your hours?', 'Where are you located?']);
+  showLifecycleButton('Send 24hr reminder', 'reminder');
+}
+
+function showLifecycleButton(label, action){
+  const row = document.getElementById('lifecycleRow');
+  const btn = document.getElementById('lifecycleBtn');
+  btn.textContent = label;
+  btn.dataset.action = action;
+  row.style.display = 'block';
+}
+function hideLifecycleButton(){ document.getElementById('lifecycleRow').style.display = 'none'; }
+
+function advanceLifecycle(){
+  const action = document.getElementById('lifecycleBtn').dataset.action;
+  const cfg = copy[conv.type];
+
+  if(action === 'reminder'){
+    addBubble('system', 'Time skip: 24 hours later');
+    addBubble('business', `Reminder: your ${cfg.noun} at ${conv.biz} is coming up — ${conv.apptTime}. Reply CANCEL if anything changes, see you soon!`);
+    updateRowInLog('<span class="badge reminded">Reminded</span>');
+    showToast('⏰ Reminder sent automatically');
+    showLifecycleButton('Mark appointment complete', 'complete');
+  } else if(action === 'complete'){
+    addBubble('system', `${conv.apptTime} — appointment completed`);
+    completedCount++;
+    updateFunnel();
+    updateRowInLog('<span class="badge completed">Completed</span>');
+    showToast('✅ Appointment marked complete');
+    setTimeout(() => {
+      addBubble('business', `Thanks for coming in today! Would you mind leaving us a quick review? Just reply with a star rating.`);
+      setQuickReplies(['⭐⭐⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐']);
+      conv.step = 'awaiting_review';
+    }, 900);
+    hideLifecycleButton();
+  }
+}
+
+function handleComplaint(){
+  addBubble('business', `I'm really sorry to hear that. Let me get someone from our team to reach out to you directly right away.`);
+  addBubble('system', `Escalated to ${conv.biz}'s owner`);
+  showToast('🚨 Escalated to owner');
+  if(conv.rowStatus) updateRowInLog('<span class="badge escalated">Escalated</span>');
+  setQuickReplies([]);
+  if(!conv.agentMode){ conv.agentMode = true; setAgentModeUI(true); }
+}
+
+function handleCustomerMessage(text){
+  const t2 = document.getElementById('typingIndicator2');
+  if(t2) t2.remove();
+  const cfg = copy[conv.type];
+
+  if(conv.step === 'awaiting_time'){ confirmBooking(cfg, text); return; }
+
+  if(conv.step === 'done'){
+    if(classifyIntent(text) === 'complaint'){ handleComplaint(); return; }
+    const lower = text.toLowerCase();
+    if(/leave|sure|yes|ok/.test(lower)){
+      addBubble('business', `Wonderful — here's the link to leave a review: g.page/${conv.biz.toLowerCase().replace(/\s+/g,'')}/review (simulated link). Thanks again!`);
+      showToast('🔗 Google review link sent');
+    } else {
+      addBubble('business', `No problem at all — thanks again for stopping by, we'll see you next time!`);
+    }
+    setQuickReplies([]);
+    return;
+  }
+
+  if(conv.step === 'awaiting_review'){
+    const stars = (text.match(/⭐|★/g) || []).length || (text.match(/\d/) ? parseInt(text.match(/\d/)[0]) : 5);
+    const starCount = Math.min(stars, 5) || 5;
+
+    if(starCount >= 4){
+      addBubble('business', `Thank you for the feedback — we're glad you had a great experience at ${conv.biz}. If you have a moment, we'd really appreciate you sharing that on our Google profile as well.`);
+      updateRowInLog('<span class="badge reviewed">Reviewed</span>', `${conv.apptTime} · ${'★'.repeat(starCount)} · Google review requested`);
+      showToast(`⭐ New ${starCount}-star review — Google review requested`);
+      setQuickReplies(['Sure, I\'ll leave one', 'No thanks']);
+      reviewedCount++;
+      updateFunnel();
+      conv.step = 'done';
+    } else {
+      addBubble('business', `I'm sorry to hear the visit wasn't what it should have been. Would you mind telling me a bit more about what happened? We'd really like to make it right.`);
+      updateRowInLog('<span class="badge reviewed">Reviewed</span>', `${conv.apptTime} · ${'★'.repeat(starCount)} · Pending follow-up`);
+      showToast(`⭐ New ${starCount}-star review — asking for detail`);
+      setQuickReplies(['The wait was too long', 'Staff was unprofessional', 'It was a scheduling mix-up']);
+      reviewedCount++;
+      updateFunnel();
+      conv.step = 'review_followup';
+    }
+    return;
+  }
+
+  if(conv.step === 'review_followup'){
+    if(classifySeverity(text) === 'severe'){
+      addBubble('business', `I'm really sorry that happened — that's not the experience we want anyone to have. I'm connecting you with someone from our team directly so they can make this right.`);
+      addBubble('system', `Escalated to ${conv.biz}'s owner — serious complaint`);
+      showToast('🚨 Serious complaint — escalated to owner');
+      updateRowInLog('<span class="badge escalated">Escalated</span>');
+      if(!conv.agentMode){ conv.agentMode = true; setAgentModeUI(true); }
+      setQuickReplies([]);
+    } else {
+      addBubble('business', `Thank you for taking the time to share that with us — we appreciate your honesty. We've personally noted this on your file, and our team will be looking forward to giving you a truly great experience the next time you visit ${conv.biz}. We're confident we can turn this around for you.`);
+      updateRowInLog('<span class="badge replied">Noted for next visit</span>');
+      showToast('📝 Noted on customer profile for next visit');
+      setQuickReplies(['Thank you', 'I appreciate that']);
+    }
+    conv.step = 'done';
+    return;
+  }
+
+  const intent = classifyIntent(text);
+
+  if(intent === 'complaint'){
+    handleComplaint();
+    return;
+  }
+
+  if(conv.step === 'post_booking'){
+    if(intent === 'cancel'){
+      addBubble('business', `No problem — I've cancelled your ${cfg.noun} for ${conv.apptTime || 'the scheduled time'}. Let me know if you'd like to pick a new time.`);
+      updateRowInLog('<span class="badge cancelled">Cancelled</span>', 'Cancelled');
+      showToast('❌ Booking cancelled');
+      conv.step = 'awaiting_intent';
+      hideLifecycleButton();
+      document.getElementById('gcalSection').innerHTML = '<div class="gcal-empty">No appointments booked yet — synced events will appear here.</div>';
+      setQuickReplies([cfg.bookLabel, 'What are your hours?']);
+    } else if(intent === 'reschedule'){
+      addBubble('business', `Of course — I have ${cfg.slots.join(', ')} open. Which works better for you?`);
+      conv.step = 'awaiting_time';
+      hideLifecycleButton();
+      setQuickReplies(cfg.slots);
+    } else if(intent === 'hours'){
+      addBubble('business', cfg.hours(conv.biz));
+      setQuickReplies(['Where are you located?', 'Thank you!']);
+    } else if(intent === 'price'){
+      addBubble('business', cfg.price(conv.biz));
+      setQuickReplies(['Where are you located?', 'Thank you!']);
+    } else if(intent === 'location'){
+      addBubble('business', `We're easy to find — I'll text over the exact address and parking info before your ${cfg.noun}.`);
+      setQuickReplies(['What are your hours?', 'Thank you!']);
+    } else if(intent === 'thanks'){
+      addBubble('business', `You're welcome! See you soon 😊`);
+      setQuickReplies([]);
+    } else {
+      addBubble('business', `Got it, I've noted that for the team. Anything else I can help with before your ${cfg.noun}?`);
+      setQuickReplies(['What are your hours?', 'Where are you located?', 'Thank you!']);
+    }
+    return;
+  }
+
+  if(intent === 'book'){
+    addBubble('business', `Great — I have ${cfg.slots.join(', ')} open for a ${cfg.askVerb}. Which works best?`);
+    conv.step = 'awaiting_time';
+    setQuickReplies(cfg.slots);
+  } else if(intent === 'hours'){
+    addBubble('business', cfg.hours(conv.biz));
+    setQuickReplies([cfg.bookLabel, 'How much does it cost?']);
+  } else if(intent === 'price'){
+    addBubble('business', cfg.price(conv.biz));
+    setQuickReplies([cfg.bookLabel, 'What are your hours?']);
+  } else if(intent === 'location'){
+    addBubble('business', `We'll send the exact address and parking info as soon as you book — want me to grab you a spot?`);
+    setQuickReplies([cfg.bookLabel, 'What are your hours?']);
+  } else if(intent === 'thanks'){
+    addBubble('business', `Anytime! Let me know if you'd like to book a ${cfg.askVerb}.`);
+    setQuickReplies([cfg.bookLabel, 'What are your hours?', 'How much does it cost?']);
+  } else {
+    addBubble('business', `Got it — I've flagged this for our team and someone will follow up shortly. If you'd like, I can also help you book right now — just say the word.`);
+    setQuickReplies([cfg.bookLabel, 'What are your hours?', 'How much does it cost?']);
+  }
+}
+
+function exportCSV(){
+  if(leadRows.length === 0){ showToast('No leads to export yet'); return; }
+  const header = 'Time,Phone,Status,Appointment\n';
+  const rows = leadRows.map(r => `"${r.time}","${r.phone}","${r.status}","${r.appt}"`).join('\n');
+  const csv = header + rows;
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'lead-log.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function calcROI(){
+  const ticket = parseFloat(document.getElementById('roiTicket').value) || 0;
+  const calls = parseFloat(document.getElementById('roiCalls').value) || 0;
+  const rate = Math.min(Math.max(parseFloat(document.getElementById('roiRate').value) || 0, 0), 100) / 100;
+  const recovered = ticket * calls * rate;
+  document.getElementById('roiOutput').textContent = 'PKR ' + Math.round(recovered).toLocaleString('en-US') + '/mo';
+}
+
+function syncShareLink(){
+  const biz = encodeURIComponent(document.getElementById('bizName').value.trim());
+  const type = document.getElementById('bizType').value;
+  const base = window.location.href.split('?')[0];
+  document.getElementById('shareLink').value = `${base}?biz=${biz}&type=${type}`;
+}
+
+function applyURLParams(){
+  const params = new URLSearchParams(window.location.search);
+  const biz = params.get('biz');
+  const type = params.get('type');
+  if(biz) document.getElementById('bizName').value = biz;
+  if(type && copy[type]) document.getElementById('bizType').value = type;
+  syncShareLink();
+}
+
+function resetDemo(){
+  leadCount = 0; bookedCount = 0; completedCount = 0; reviewedCount = 0; busy = false;
+  leadRows = [];
+  conv = { step:'idle', biz:'', type: document.getElementById('bizType').value, phone:'', rowStatus:null, rowAppt:null, apptTime:null, agentMode:false };
+  setAgentModeUI(false);
+  document.getElementById('simulateBtn').disabled = false;
+  document.getElementById('yourAvg').textContent = '—';
+  document.getElementById('logBody').innerHTML = '';
+  document.getElementById('logEmpty').style.display = 'block';
+  document.getElementById('quickReplies').innerHTML = '';
+  document.getElementById('chatInputRow').style.display = 'none';
+  document.getElementById('lifecycleRow').style.display = 'none';
+  document.getElementById('toastStack').innerHTML = '';
+  document.getElementById('gcalSection').innerHTML = '<div class="gcal-empty">No appointments booked yet — synced events will appear here.</div>';
+  document.getElementById('phoneStage').innerHTML = '<div class="empty-state">Nothing yet — click "Start demo call" above.</div>';
+  updateFunnel();
+}
+
+applyURLParams();
+calcROI();
+
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
+function initReveal(){
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+}
+initReveal();
+
+</script>
+</body>
 </html>
