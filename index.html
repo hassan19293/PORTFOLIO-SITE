@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -41,11 +41,11 @@
   }
   h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; margin:0; }
   em{ font-style:italic; color:var(--brass); }
-
+ 
   /* reveal on scroll */
   .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
   .reveal.in{ opacity:1; transform:translateY(0); }
-
+ 
   /* ---------- NAV ---------- */
   nav{
     position:sticky; top:0; z-index:40; background:rgba(14,23,48,0.86); backdrop-filter:blur(10px);
@@ -62,7 +62,7 @@
   .nav-links a:hover{ color:var(--paper); }
   .nav-cta{ display:flex; gap:10px; }
   @media (max-width:760px){ .nav-links{ display:none; } }
-
+ 
   .btn{
     background:var(--brass); color:var(--ink); border:none; font-family:'Inter', sans-serif;
     font-weight:700; font-size:14px; padding:12px 22px; border-radius:9px; cursor:pointer;
@@ -78,7 +78,7 @@
   .btn.outline:hover{ background:rgba(201,151,62,0.10); }
   .btn.on-dark{ background:transparent; color:var(--paper); border:1px solid rgba(255,255,255,0.25); }
   .btn.on-dark:hover{ background:rgba(255,255,255,0.06); }
-
+ 
   /* ---------- HERO ---------- */
   .hero{ padding:88px 0 96px; border-top:none; }
   .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
@@ -86,7 +86,7 @@
   .hero h1{ font-size:clamp(34px, 4.6vw, 54px); line-height:1.06; margin-bottom:22px; max-width:600px; }
   .hero .sub{ font-size:17px; color:var(--slate); max-width:480px; line-height:1.65; margin-bottom:32px; }
   .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; }
-
+ 
   .hero-card{
     background:linear-gradient(165deg, var(--ink-3), var(--ink-2));
     border:1px solid var(--line); border-radius:20px; padding:26px;
@@ -104,7 +104,7 @@
   .mock-step .txt .d{ font-size:12px; color:var(--slate); margin-top:1px; }
   .mock-connector{ width:1px; height:16px; background:var(--line); margin-left:14px; }
   .mock-step.done .num{ background:rgba(95,158,127,0.18); border-color:rgba(95,158,127,0.35); color:var(--sage); }
-
+ 
   /* ---------- TRUST STRIP ---------- */
   .trust{ padding:44px 0; }
   .trust-label{ font-size:12.5px; color:var(--slate-dim); text-align:center; margin-bottom:20px; font-family:'JetBrains Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; }
@@ -113,12 +113,12 @@
     font-size:14px; color:var(--paper); background:rgba(255,255,255,0.03); border:1px solid var(--line);
     border-radius:20px; padding:9px 18px;
   }
-
+ 
   /* ---------- PROBLEM ---------- */
   .problem-inner{ max-width:680px; }
   .problem h2{ font-size:clamp(28px, 3.6vw, 40px); line-height:1.15; margin-bottom:20px; }
   .problem p{ font-size:16.5px; color:var(--slate); line-height:1.7; margin:0 0 12px; }
-
+ 
   /* ---------- FEATURES ---------- */
   .feature-row{
     display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding:52px 0;
@@ -139,7 +139,7 @@
   .feature-mock .mline .ic{ width:22px; text-align:center; flex-shrink:0; }
   .feature-mock .mline.dim{ color:var(--slate); }
   .feature-mock .divider{ height:1px; background:var(--line); margin:6px 0; }
-
+ 
   /* ---------- DEMO / ROI (functional section) ---------- */
   .roi-hero{
     background:linear-gradient(135deg, rgba(95,158,127,0.12), rgba(255,255,255,0.02));
@@ -159,11 +159,11 @@
   .roi-result .num{ font-family:'JetBrains Mono', monospace; font-size:26px; font-weight:700; color:var(--sage); }
   .roi-result .lbl{ font-size:11.5px; color:var(--slate); margin-top:4px; }
   .roi-note{ font-size:12px; color:var(--slate); margin-top:16px; line-height:1.5; }
-
+ 
   .demo-intro{ margin-bottom:26px; max-width:640px; }
   .demo-intro h2{ font-size:clamp(26px, 3vw, 32px); margin:0 0 10px; }
   .demo-intro p{ font-size:15px; color:var(--slate); line-height:1.55; margin:0; }
-
+ 
   .controls{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; align-items:center; }
   .controls input[type=text], .controls select{
     background:var(--ink-2); border:1px solid var(--line); color:var(--paper);
@@ -181,10 +181,10 @@
     width:100%; max-width:520px; background:rgba(255,255,255,0.03); border:1px dashed var(--line);
     color:var(--slate); font-family:'JetBrains Mono', monospace; font-size:12px; padding:9px 12px; border-radius:8px;
   }
-
+ 
   .grid{ display:grid; grid-template-columns: 1.15fr 1fr; gap:28px; }
   @media (max-width:820px){ .grid{ grid-template-columns: 1fr; } }
-
+ 
   .panel{ background:var(--ink-2); border:1px solid var(--line); border-radius:16px; padding:26px; position:relative; overflow:hidden; }
   .panel h3.k{
     font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase;
@@ -195,7 +195,7 @@
     box-shadow:0 0 0 1px rgba(201,151,62,0.08), 0 16px 40px rgba(0,0,0,0.25);
   }
   .panel-hero .phone-stage{ min-height:280px; max-height:460px; }
-
+ 
   .toast-stack{ position:absolute; top:14px; right:14px; display:flex; flex-direction:column; gap:8px; z-index:5; max-width:260px; }
   .toast{
     background:var(--ink); border:1px solid var(--brass); border-radius:10px; padding:10px 14px;
@@ -204,7 +204,7 @@
   }
   @keyframes toastIn{ from{opacity:0; transform:translateX(12px);} to{opacity:1; transform:translateX(0);} }
   @keyframes toastOut{ to{opacity:0; transform:translateX(12px);} }
-
+ 
   .phone-stage{
     min-height:220px; max-height:380px; overflow-y:auto; display:flex; flex-direction:column;
     justify-content:flex-start; gap:10px; padding-right:4px;
@@ -223,7 +223,7 @@
     font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
     background:rgba(226,87,76,0.22); color:var(--coral); padding:2px 7px; border-radius:6px;
   }
-
+ 
   .typing-card{
     background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
     font-size:13.5px; color:var(--slate); display:flex; align-items:center; gap:10px;
@@ -233,7 +233,7 @@
   .dot:nth-child(2){ animation-delay:0.2s; }
   .dot:nth-child(3){ animation-delay:0.4s; }
   @keyframes blink{ 0%,80%,100%{opacity:0.25;} 40%{opacity:1;} }
-
+ 
   .msg{ font-size:14px; line-height:1.5; padding:12px 15px; max-width:82%; animation:slideIn 0.3s ease; flex-shrink:0; }
   .msg-business{ background:rgba(255,255,255,0.06); color:var(--paper); border:1px solid var(--line); border-radius:4px 14px 14px 14px; align-self:flex-start; }
   .msg-customer{ background:var(--brass); color:var(--ink); font-weight:500; border-radius:14px 14px 4px 14px; align-self:flex-end; }
@@ -243,14 +243,14 @@
     font-size:11.5px; text-align:center; padding:6px 14px; border-radius:20px; max-width:100%;
   }
   @keyframes slideIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
-
+ 
   .quick-replies{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
   .chip{
     background:rgba(255,255,255,0.05); border:1px solid var(--line); color:var(--paper); font-size:12.5px;
     padding:8px 13px; border-radius:20px; cursor:pointer; transition:border-color 0.15s ease, background 0.15s ease;
   }
   .chip:hover{ border-color:var(--brass); background:rgba(201,151,62,0.10); }
-
+ 
   .chat-input-row{ display:flex; gap:8px; margin-top:14px; }
   .chat-input-row input{
     flex:1; background:rgba(255,255,255,0.04); border:1px solid var(--line); color:var(--paper);
@@ -258,14 +258,14 @@
   }
   .chat-input-row input:focus{ border-color:var(--brass); }
   .lifecycle-row{ margin-top:12px; }
-
+ 
   .stat-row{ display:flex; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
   .stat{ flex:1; min-width:120px; background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
   .stat .num{ font-family:'JetBrains Mono', monospace; font-size:22px; font-weight:600; }
   .stat .lbl{ font-size:11px; color:var(--slate); margin-top:4px; line-height:1.3; }
   .stat.win .num{ color:var(--sage); }
   .stat.lose .num{ color:var(--coral); text-decoration:line-through; text-decoration-color:rgba(226,87,76,0.5); }
-
+ 
   .funnel{
     display:flex; align-items:stretch; gap:0; margin-bottom:24px; background:rgba(255,255,255,0.03);
     border:1px solid var(--line); border-radius:10px; overflow:hidden;
@@ -274,7 +274,7 @@
   .funnel-step:last-child{ border-right:none; }
   .funnel-step .num{ font-family:'JetBrains Mono', monospace; font-size:19px; font-weight:600; color:var(--paper); }
   .funnel-step .lbl{ font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); margin-top:3px; }
-
+ 
   .agent-panel{
     background:rgba(226,87,76,0.06); border:1px solid rgba(226,87,76,0.25); border-radius:10px;
     padding:14px 16px; margin-bottom:20px;
@@ -288,7 +288,7 @@
     font-family:'Inter', sans-serif; font-size:13.5px; padding:10px 13px; border-radius:8px; outline:none;
   }
   .agent-input-row input:focus{ border-color:var(--coral); }
-
+ 
   .gcal-card{
     display:flex; gap:12px; align-items:flex-start; background:rgba(255,255,255,0.03);
     border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:20px;
@@ -301,7 +301,7 @@
     padding:2px 8px; border-radius:6px; display:inline-block; margin-top:6px;
   }
   .gcal-empty{ font-size:13px; color:var(--slate); }
-
+ 
   table{ width:100%; border-collapse:collapse; font-size:12.5px; }
   th{
     text-align:left; font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase;
@@ -318,7 +318,7 @@
   .badge.escalated{ background:rgba(226,87,76,0.18); color:var(--coral); }
   .log-empty{ color:var(--slate); font-size:13.5px; padding:16px 4px; }
   .log-foot{ display:flex; justify-content:flex-end; margin-top:12px; }
-
+ 
   /* ---------- HOW IT WORKS ---------- */
   .how-head{ text-align:center; max-width:560px; margin:0 auto 52px; }
   .how-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
@@ -338,7 +338,7 @@
     border-left:6px solid var(--slate); border-top:4px solid transparent; border-bottom:4px solid transparent;
   }
   @media (max-width:760px){ .how-row{ flex-direction:column; align-items:flex-start; } .how-arrow{ width:1px; height:26px; margin:4px 0 4px 22px; } .how-arrow::after{ right:-3px; top:auto; bottom:0; transform:rotate(90deg); } }
-
+ 
   /* ---------- INDUSTRIES ---------- */
   .ind-head{ max-width:600px; margin-bottom:44px; }
   .ind-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
@@ -353,7 +353,7 @@
   .ind-card:hover{ border-color:rgba(201,151,62,0.4); transform:translateY(-2px); }
   .ind-card .ic{ font-size:22px; margin-bottom:12px; }
   .ind-card .t{ font-size:15px; font-weight:600; color:var(--paper); }
-
+ 
   /* ---------- RESULTS ---------- */
   .results-inner{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; }
   @media (max-width:820px){ .results-inner{ grid-template-columns:1fr; gap:28px; } }
@@ -365,7 +365,7 @@
   }
   .result-line:first-child{ border-top:none; }
   .result-line .check{ color:var(--sage); font-size:16px; flex-shrink:0; }
-
+ 
   /* ---------- FAQ ---------- */
   .faq-head{ max-width:520px; margin-bottom:36px; }
   .faq-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
@@ -382,13 +382,13 @@
   .faq-a{ max-height:0; overflow:hidden; transition:max-height 0.25s ease; }
   .faq-item.open .faq-a{ max-height:200px; }
   .faq-a p{ font-size:14.5px; color:var(--slate); line-height:1.65; padding:0 4px 20px; margin:0; max-width:640px; }
-
+ 
   /* ---------- FINAL CTA ---------- */
   .final-cta{ text-align:center; }
   .final-cta h2{ font-size:clamp(30px, 4vw, 44px); margin-bottom:14px; }
   .final-cta p{ font-size:16px; color:var(--slate); max-width:520px; margin:0 auto 32px; line-height:1.6; }
   .final-cta-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-
+ 
   /* ---------- FOOTER ---------- */
   footer{ padding:40px 0; }
   .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
@@ -396,7 +396,7 @@
   .footer-links a{ text-decoration:none; }
   .footer-links a:hover{ color:var(--paper); }
   .footer-note{ font-size:12.5px; color:var(--slate-dim); }
-
+ 
   /* ---------- ADDED: language badge ---------- */
   .lang-badge{
     display:inline-flex; align-items:center; gap:10px; margin:0 0 22px; padding:8px 14px 8px 10px;
@@ -406,7 +406,7 @@
   .lang-badge .flag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.06em; background:var(--sage); color:var(--ink); border-radius:999px; padding:3px 8px; font-weight:700; }
   .hero-trial{ font-size:13px; color:var(--slate); margin-top:14px; }
   .hero-trial strong{ color:var(--brass-soft); font-weight:600; }
-
+ 
   /* ---------- ADDED: focus industries ---------- */
   .trust-pill.main{ font-size:15px; font-weight:600; border-color:rgba(201,151,62,0.45); background:rgba(201,151,62,0.10); }
   .trust-pill.minor{ font-size:12.5px; color:var(--slate); padding:6px 13px; }
@@ -418,7 +418,7 @@
   .focus-card ul{ margin:0; padding-left:18px; color:var(--slate); font-size:14.5px; line-height:1.75; }
   .also-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
   .also-row .lbl{ font-size:12.5px; color:var(--slate-dim); margin-right:4px; font-family:'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:0.06em; }
-
+ 
   /* ---------- ADDED: pricing ---------- */
   .price-head{ max-width:600px; margin-bottom:40px; }
   .price-head h2{ font-size:clamp(28px, 3.4vw, 36px); margin-bottom:10px; }
@@ -435,7 +435,7 @@
   .trial-banner .t{ font-family:'Fraunces', serif; font-size:21px; font-weight:600; }
   .trial-banner .d{ font-size:14px; color:var(--slate); margin-top:4px; }
   .price-note{ font-size:12.5px; color:var(--slate-dim); margin-top:14px; }
-
+ 
   /* ---------- ADDED: privacy + WhatsApp float ---------- */
   .privacy-note{ font-size:12.5px; color:var(--slate-dim); line-height:1.6; max-width:760px; }
   .privacy-note strong{ color:var(--slate); }
@@ -451,7 +451,7 @@
 </style>
 </head>
 <body>
-
+ 
 <nav>
   <div class="nav-inner">
     <div class="logo"><span class="mark"></span>Buildifo</div>
@@ -467,7 +467,7 @@
     </div>
   </div>
 </nav>
-
+ 
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -493,7 +493,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section class="trust reveal">
   <div class="wrap">
     <div class="trust-label">Built for</div>
@@ -504,7 +504,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section class="problem">
   <div class="wrap problem-inner reveal">
     <h2>Every missed call is a missed patient.</h2>
@@ -512,7 +512,7 @@
     <p>Buildifo picks up those calls in Urdu or English, books the appointment, and tells your staff, so that call becomes a booked patient instead of a lost one.</p>
   </div>
 </section>
-
+ 
 <section id="features">
   <div class="wrap">
     <div class="how-head reveal" style="margin-bottom:8px;">
@@ -520,7 +520,7 @@
       <h2>Six jobs, handled automatically</h2>
       <p>Everything a great front-desk hire would do — answering, qualifying, booking, and knowing when to hand off.</p>
     </div>
-
+ 
     <div class="feature-row reveal">
       <div>
         <div class="feature-index">01 / 06</div>
@@ -535,7 +535,7 @@
         <div class="mline dim"><span class="ic">💬</span> "Assalam-o-Alaikum! Aap ki kya madad kar sakti hoon?"</div>
       </div>
     </div>
-
+ 
     <div class="feature-row rev reveal">
       <div>
         <div class="feature-index">02 / 06</div>
@@ -550,7 +550,7 @@
         <div class="mline"><span class="ic">✅</span> Booked for 6:00 PM</div>
       </div>
     </div>
-
+ 
     <div class="feature-row reveal">
       <div>
         <div class="feature-index">03 / 06</div>
@@ -565,7 +565,7 @@
         <div class="mline"><span class="ic">🏷️</span> Tagged: new patient, urgent</div>
       </div>
     </div>
-
+ 
     <div class="feature-row rev reveal">
       <div>
         <div class="feature-index">04 / 06</div>
@@ -578,7 +578,7 @@
         <div class="mline dim"><span class="ic">🤖</span> "Mon–Sat, 11am–2pm aur 6pm–9pm"</div>
       </div>
     </div>
-
+ 
     <div class="feature-row reveal">
       <div>
         <div class="feature-index">05 / 06</div>
@@ -592,7 +592,7 @@
         <div class="mline"><span class="ic">🔄</span> Status updated</div>
       </div>
     </div>
-
+ 
     <div class="feature-row rev reveal">
       <div>
         <div class="feature-index">06 / 06</div>
@@ -608,7 +608,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section id="demo">
   <div class="wrap">
     <div class="roi-hero reveal">
@@ -636,13 +636,13 @@
       </div>
       <div class="roi-note">Rough estimate for illustration only. Change any of the three numbers to match your clinic; the result is simply visits × missed calls × the booking % you enter.</div>
     </div>
-
+ 
     <div class="demo-intro reveal">
       <div class="eyebrow">Live demo</div>
       <h2>See it answer, in real time</h2>
       <p>Set up a business below, then start a demo call. Reply as the customer on the left — watch the AI qualify, book, and sync the appointment on the right, live.</p>
     </div>
-
+ 
     <div class="controls">
       <input id="bizName" type="text" placeholder="Business name" value="Bright Smile Dental" oninput="syncShareLink()">
       <select id="bizType" onchange="resetDemo(); syncShareLink();">
@@ -659,7 +659,7 @@
     <div class="share-row">
       <input id="shareLink" type="text" readonly onclick="this.select()">
     </div>
-
+ 
     <div class="grid">
       <div class="panel panel-hero">
         <h3 class="k">What the customer experiences</h3>
@@ -675,11 +675,11 @@
           <button class="btn outline small" id="lifecycleBtn" onclick="advanceLifecycle()"></button>
         </div>
       </div>
-
+ 
       <div class="panel">
         <div class="toast-stack" id="toastStack"></div>
         <h3 class="k">What the business owner sees</h3>
-
+ 
         <div class="agent-panel">
           <div class="agent-panel-head">
             <div>
@@ -693,12 +693,12 @@
             <button class="btn small" onclick="sendAgentMessage()">Send</button>
           </div>
         </div>
-
+ 
         <div class="stat-row">
           <div class="stat lose"><div class="num">No answer</div><div class="lbl">What a missed call gets today</div></div>
           <div class="stat win"><div class="num" id="yourAvg">—</div><div class="lbl">This system's response time</div></div>
         </div>
-
+ 
         <div class="funnel" id="funnel">
           <div class="funnel-step"><div class="num" id="fMissed">0</div><div class="lbl">Missed</div></div>
           <div class="funnel-step"><div class="num" id="fReplied">0</div><div class="lbl">Replied</div></div>
@@ -706,12 +706,12 @@
           <div class="funnel-step"><div class="num" id="fCompleted">0</div><div class="lbl">Completed</div></div>
           <div class="funnel-step"><div class="num" id="fReviewed">0</div><div class="lbl">Reviewed</div></div>
         </div>
-
+ 
         <h3 class="k">Google Calendar <span style="font-weight:400; text-transform:none; letter-spacing:0;">(simulated)</span></h3>
         <div id="gcalSection">
           <div class="gcal-empty">No appointments booked yet — synced events will appear here.</div>
         </div>
-
+ 
         <h3 class="k" style="margin-top:6px;">Lead log</h3>
         <table id="logTable">
           <thead><tr><th>Time</th><th>Phone</th><th>Status</th><th>Appt</th></tr></thead>
@@ -723,7 +723,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section id="how-it-works">
   <div class="wrap">
     <div class="how-head reveal">
@@ -742,7 +742,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section id="industries">
   <div class="wrap">
     <div class="ind-head reveal">
@@ -780,7 +780,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section id="results">
   <div class="wrap results-inner">
     <div class="reveal">
@@ -797,7 +797,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section id="pricing">
   <div class="wrap">
     <div class="price-head reveal">
@@ -839,7 +839,7 @@
     <div class="price-note">Final monthly price depends on how many calls your clinic gets. We'll confirm it with you before the trial ends.</div>
   </div>
 </section>
-
+ 
 <section id="faq">
   <div class="wrap">
     <div class="faq-head reveal">
@@ -878,7 +878,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section class="final-cta">
   <div class="wrap reveal">
     <h2>Try it free at your clinic for 7 days.</h2>
@@ -889,7 +889,7 @@
     </div>
   </div>
 </section>
-
+ 
 <footer>
   <div class="wrap footer-inner">
     <div class="logo"><span class="mark"></span>Buildifo</div>
@@ -904,13 +904,13 @@
   <div class="wrap privacy-note" id="privacy" style="margin-top:22px;"><strong>Privacy.</strong> Patient names, numbers and appointment details collected by Buildifo are used only to run your clinic's receptionist. We don't sell or share them with anyone, and you can ask us to delete your clinic's data at any time.</div>
   <div class="wrap footer-note" style="margin-top:12px;">The live demo on this page is a simulation: no real calls, texts, or calendar events are sent.</div>
 </footer>
-
+ 
 <!-- Floating WhatsApp button -->
 <a href="https://wa.me/923237460391" data-wa target="_blank" rel="noopener" class="wa-float" aria-label="Chat with Buildifo on WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0b2a17" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.27-1.6a12.1 12.1 0 0 0 3.77.6C22.66 28 28 22.64 28 16.03 28 9.42 22.66 3 16.04 3Zm0 22.86c-1.2 0-2.38-.2-3.5-.6l-.25-.09-4.91.95.98-4.73-.17-.27a9.86 9.86 0 0 1-1.53-5.15c0-5.47 4.47-9.92 9.98-9.92 5.5 0 9.97 4.45 9.97 9.92 0 5.68-4.47 9.89-10.57 9.89Zm5.47-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
   <span>Chat on WhatsApp</span>
 </a>
-
+ 
 <script>
 // ======================================================================
 // BUILDIFO WHATSAPP NUMBER: replace the X's below with your number.
@@ -923,7 +923,7 @@ const WHATSAPP_MESSAGE = "Assalam-o-Alaikum! I'd like the free 7-day trial of Bu
 document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 });
-
+ 
 const copy = {
   dental:      { reply:(b)=>`Assalam-o-Alaikum! Sorry we missed your call at ${b} 🦷 Are you looking to book a checkup or cleaning, or is this urgent? Reply here and we'll get you an appointment.`, prefix:'+92 300', bookLabel:'Book a checkup', hours:(b)=>`We're open Mon–Sat, 11am–2pm and 6pm–9pm. Closed on Sundays.`, price:(b)=>`A checkup is PKR 1,500 and scaling/cleaning is PKR 3,000–5,000. The dentist will confirm after examining you.`, slots:['Tomorrow 11am','Tomorrow 6pm','Tomorrow 8pm'], askVerb:'cleaning', noun:'appointment' },
   salon:       { reply:(b)=>`Hey! Sorry we missed you at ${b} 💇 Want to grab a spot this week? Just reply and we'll lock it in.`, prefix:'+92 321', bookLabel:'Book an appointment', hours:(b)=>`We're open Tue–Sun, 11am–8pm. Closed Mondays.`, price:(b)=>`Haircuts start at PKR 1,500, and colour starts at PKR 6,000 depending on length and technique.`, slots:['Tomorrow 11am','Tomorrow 2pm','Tomorrow 5pm'], askVerb:'appointment', noun:'appointment' },
@@ -931,17 +931,17 @@ const copy = {
   realestate:  { reply:(b)=>`Hi! This is ${b} — sorry I missed your call. Looking to book a showing or ask about a listing? Reply here and I'll get right back to you.`, prefix:'+92 345', bookLabel:'Book a showing', hours:(b)=>`I'm generally reachable 8am–7pm daily, happy to work around your schedule too.`, price:(b)=>`There's no cost to you as a buyer — I'm happy to walk you through how it works.`, slots:['Tomorrow 10am','Tomorrow 1pm','Tomorrow 4pm'], askVerb:'showing', noun:'showing' },
   gym:         { reply:(b)=>`Hey! Sorry we missed you at ${b} 💪 Want to book a free trial class or ask about membership? Reply here and we'll set it up.`, prefix:'+92 312', bookLabel:'Book a trial class', hours:(b)=>`We're open 6am–11pm every day, with ladies' timings 11am–3pm.`, price:(b)=>`Memberships start at PKR 5,000/month, and we also offer a free trial class.`, slots:['Tomorrow 9am','Tomorrow 12pm','Tomorrow 6pm'], askVerb:'trial class', noun:'trial class' }
 };
-
+ 
 let leadCount = 0, bookedCount = 0, completedCount = 0, reviewedCount = 0, busy = false;
 let conv = { step:'idle', biz:'', type:'dental', phone:'', rowStatus:null, rowAppt:null, apptTime:null, agentMode:false };
 let leadRows = [];
-
+ 
 function randPhone(prefix){
   const n = () => Math.floor(Math.random()*900+100);
   return `${prefix} ${n()}-${Math.floor(Math.random()*9000+1000)}`;
 }
 function scrollStage(){ const s=document.getElementById('phoneStage'); s.scrollTop=s.scrollHeight; }
-
+ 
 function addBubble(role, text){
   const stage = document.getElementById('phoneStage');
   const empty = stage.querySelector('.empty-state');
@@ -952,7 +952,7 @@ function addBubble(role, text){
   stage.appendChild(msg);
   scrollStage();
 }
-
+ 
 function showToast(text){
   const stack = document.getElementById('toastStack');
   const t = document.createElement('div');
@@ -961,7 +961,7 @@ function showToast(text){
   stack.appendChild(t);
   setTimeout(() => t.remove(), 3100);
 }
-
+ 
 function updateFunnel(){
   document.getElementById('fMissed').textContent = leadCount;
   document.getElementById('fReplied').textContent = leadCount;
@@ -969,7 +969,7 @@ function updateFunnel(){
   document.getElementById('fCompleted').textContent = completedCount;
   document.getElementById('fReviewed').textContent = reviewedCount;
 }
-
+ 
 function setQuickReplies(options){
   const qr = document.getElementById('quickReplies');
   qr.innerHTML = '';
@@ -981,13 +981,13 @@ function setQuickReplies(options){
     qr.appendChild(chip);
   });
 }
-
+ 
 function classifySeverity(text){
   const t = text.toLowerCase();
   if(/unsafe|hurt|in pain|rude|unprofessional|never again|worst|disgusting|terrible|awful|yelled|discriminat|bleeding|injur|sick|allerg/.test(t)) return 'severe';
   return 'mild';
 }
-
+ 
 function classifyIntent(text){
   const t = text.toLowerCase();
   if(/\b(complaint|unhappy|angry|upset|terrible|awful|refund|manager|disappointed|not happy)\b/.test(t)) return 'complaint';
@@ -1000,24 +1000,24 @@ function classifyIntent(text){
   if(/\b(where|address|location|park|parking)\b/.test(t)) return 'location';
   return 'fallback';
 }
-
+ 
 function simulateCall(){
   if(busy) return;
   busy = true;
   document.getElementById('simulateBtn').disabled = true;
-
+ 
   const biz = document.getElementById('bizName').value.trim() || 'Your Business';
   const type = document.getElementById('bizType').value;
   const afterHours = document.getElementById('afterHours').checked;
   conv = { step:'awaiting_intent', biz, type, phone: randPhone(copy[type].prefix), rowStatus:null, rowAppt:null, apptTime:null, agentMode:false };
   setAgentModeUI(false);
-
+ 
   const stage = document.getElementById('phoneStage');
   stage.innerHTML = '';
   document.getElementById('quickReplies').innerHTML = '';
   document.getElementById('chatInputRow').style.display = 'none';
   document.getElementById('lifecycleRow').style.display = 'none';
-
+ 
   const metaText = afterHours ? '9:42 PM · Sunday' : 'just now';
   const callCard = document.createElement('div');
   callCard.className = 'call-card';
@@ -1030,9 +1030,9 @@ function simulateCall(){
       <div class="meta">${metaText} · ${biz}</div>
     </div>`;
   stage.appendChild(callCard);
-
+ 
   showToast(afterHours ? `📵 After-hours call from ${conv.phone} — AI responded anyway` : `📞 Missed call from ${conv.phone}`);
-
+ 
   setTimeout(() => {
     const typing = document.createElement('div');
     typing.className = 'typing-card';
@@ -1041,19 +1041,19 @@ function simulateCall(){
     stage.appendChild(typing);
     scrollStage();
   }, 700);
-
+ 
   setTimeout(() => {
     const typingEl = document.getElementById('typingIndicator');
     if(typingEl) typingEl.remove();
-
+ 
     const responseSeconds = (Math.random()*4 + 9).toFixed(1);
     addBubble('business', copy[type].reply(biz));
-
+ 
     leadCount++;
     document.getElementById('yourAvg').textContent = `${responseSeconds}s`;
     updateFunnel();
     showToast(`🤖 Auto-replied in ${responseSeconds}s`);
-
+ 
     const logBody = document.getElementById('logBody');
     const row = document.createElement('tr');
     const now = new Date();
@@ -1070,15 +1070,15 @@ function simulateCall(){
     conv.rowStatus = statusTd;
     conv.rowAppt = apptTd;
     leadRows.push({ time: timeStr, phone: conv.phone, status: 'Auto-replied', appt: '—' });
-
+ 
     document.getElementById('chatInputRow').style.display = 'flex';
     setQuickReplies([copy[type].bookLabel, 'What are your hours?', 'How much does it cost?']);
-
+ 
     busy = false;
     document.getElementById('simulateBtn').disabled = false;
   }, 2000);
 }
-
+ 
 function sendCustomerMessage(){
   const input = document.getElementById('chatInput');
   const text = input.value.trim();
@@ -1086,22 +1086,22 @@ function sendCustomerMessage(){
   input.value = '';
   addBubble('customer', text);
   document.getElementById('quickReplies').innerHTML = '';
-
+ 
   if(conv.agentMode){
     // AI is paused — a human is handling this conversation, so just wait for the agent to reply.
     return;
   }
-
+ 
   const typing = document.createElement('div');
   typing.className = 'typing-card';
   typing.id = 'typingIndicator2';
   typing.innerHTML = `AI typing <span class="dot"></span><span class="dot"></span><span class="dot"></span>`;
   document.getElementById('phoneStage').appendChild(typing);
   scrollStage();
-
+ 
   setTimeout(() => handleCustomerMessage(text), 1000 + Math.random()*500);
 }
-
+ 
 function setAgentModeUI(on){
   const btn = document.getElementById('agentToggleBtn');
   const row = document.getElementById('agentInputRow');
@@ -1115,7 +1115,7 @@ function setAgentModeUI(on){
     row.style.display = 'none';
   }
 }
-
+ 
 function toggleAgentMode(){
   if(conv.step === 'idle'){ showToast('Simulate a missed call first'); return; }
   conv.agentMode = !conv.agentMode;
@@ -1129,7 +1129,7 @@ function toggleAgentMode(){
     showToast('🤖 Handed back to AI');
   }
 }
-
+ 
 function sendAgentMessage(){
   const input = document.getElementById('agentInput');
   const text = input.value.trim();
@@ -1137,12 +1137,12 @@ function sendAgentMessage(){
   input.value = '';
   addBubble('agent', text);
 }
-
+ 
 function updateRowInLog(status, appt){
   if(conv.rowStatus) conv.rowStatus.innerHTML = status;
   if(conv.rowAppt && appt !== undefined) conv.rowAppt.textContent = appt;
 }
-
+ 
 function renderGoogleCalendarEvent(timeText){
   const section = document.getElementById('gcalSection');
   section.innerHTML = `
@@ -1157,7 +1157,7 @@ function renderGoogleCalendarEvent(timeText){
       </div>
     </div>`;
 }
-
+ 
 function confirmBooking(cfg, timeText){
   conv.apptTime = timeText;
   addBubble('business', `Perfect — you're booked for ${timeText} at ${conv.biz}. We'll send a reminder beforehand. Reply CANCEL anytime if plans change, or ask me anything else.`);
@@ -1170,7 +1170,7 @@ function confirmBooking(cfg, timeText){
   setQuickReplies(['Thank you!', 'What are your hours?', 'Where are you located?']);
   showLifecycleButton('Send 24hr reminder', 'reminder');
 }
-
+ 
 function showLifecycleButton(label, action){
   const row = document.getElementById('lifecycleRow');
   const btn = document.getElementById('lifecycleBtn');
@@ -1179,11 +1179,11 @@ function showLifecycleButton(label, action){
   row.style.display = 'block';
 }
 function hideLifecycleButton(){ document.getElementById('lifecycleRow').style.display = 'none'; }
-
+ 
 function advanceLifecycle(){
   const action = document.getElementById('lifecycleBtn').dataset.action;
   const cfg = copy[conv.type];
-
+ 
   if(action === 'reminder'){
     addBubble('system', 'Time skip: 24 hours later');
     addBubble('business', `Reminder: your ${cfg.noun} at ${conv.biz} is coming up — ${conv.apptTime}. Reply CANCEL if anything changes, see you soon!`);
@@ -1204,7 +1204,7 @@ function advanceLifecycle(){
     hideLifecycleButton();
   }
 }
-
+ 
 function handleComplaint(){
   addBubble('business', `I'm really sorry to hear that. Let me get someone from our team to reach out to you directly right away.`);
   addBubble('system', `Escalated to ${conv.biz}'s owner`);
@@ -1213,14 +1213,14 @@ function handleComplaint(){
   setQuickReplies([]);
   if(!conv.agentMode){ conv.agentMode = true; setAgentModeUI(true); }
 }
-
+ 
 function handleCustomerMessage(text){
   const t2 = document.getElementById('typingIndicator2');
   if(t2) t2.remove();
   const cfg = copy[conv.type];
-
+ 
   if(conv.step === 'awaiting_time'){ confirmBooking(cfg, text); return; }
-
+ 
   if(conv.step === 'done'){
     if(classifyIntent(text) === 'complaint'){ handleComplaint(); return; }
     const lower = text.toLowerCase();
@@ -1233,11 +1233,11 @@ function handleCustomerMessage(text){
     setQuickReplies([]);
     return;
   }
-
+ 
   if(conv.step === 'awaiting_review'){
     const stars = (text.match(/⭐|★/g) || []).length || (text.match(/\d/) ? parseInt(text.match(/\d/)[0]) : 5);
     const starCount = Math.min(stars, 5) || 5;
-
+ 
     if(starCount >= 4){
       addBubble('business', `Thank you for the feedback — we're glad you had a great experience at ${conv.biz}. If you have a moment, we'd really appreciate you sharing that on our Google profile as well.`);
       updateRowInLog('<span class="badge reviewed">Reviewed</span>', `${conv.apptTime} · ${'★'.repeat(starCount)} · Google review requested`);
@@ -1257,7 +1257,7 @@ function handleCustomerMessage(text){
     }
     return;
   }
-
+ 
   if(conv.step === 'review_followup'){
     if(classifySeverity(text) === 'severe'){
       addBubble('business', `I'm really sorry that happened — that's not the experience we want anyone to have. I'm connecting you with someone from our team directly so they can make this right.`);
@@ -1275,14 +1275,14 @@ function handleCustomerMessage(text){
     conv.step = 'done';
     return;
   }
-
+ 
   const intent = classifyIntent(text);
-
+ 
   if(intent === 'complaint'){
     handleComplaint();
     return;
   }
-
+ 
   if(conv.step === 'post_booking'){
     if(intent === 'cancel'){
       addBubble('business', `No problem — I've cancelled your ${cfg.noun} for ${conv.apptTime || 'the scheduled time'}. Let me know if you'd like to pick a new time.`);
@@ -1315,7 +1315,7 @@ function handleCustomerMessage(text){
     }
     return;
   }
-
+ 
   if(intent === 'book'){
     addBubble('business', `Great — I have ${cfg.slots.join(', ')} open for a ${cfg.askVerb}. Which works best?`);
     conv.step = 'awaiting_time';
@@ -1337,7 +1337,7 @@ function handleCustomerMessage(text){
     setQuickReplies([cfg.bookLabel, 'What are your hours?', 'How much does it cost?']);
   }
 }
-
+ 
 function exportCSV(){
   if(leadRows.length === 0){ showToast('No leads to export yet'); return; }
   const header = 'Time,Phone,Status,Appointment\n';
@@ -1350,7 +1350,7 @@ function exportCSV(){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
-
+ 
 function calcROI(){
   const ticket = parseFloat(document.getElementById('roiTicket').value) || 0;
   const calls = parseFloat(document.getElementById('roiCalls').value) || 0;
@@ -1358,14 +1358,14 @@ function calcROI(){
   const recovered = ticket * calls * rate;
   document.getElementById('roiOutput').textContent = 'PKR ' + Math.round(recovered).toLocaleString('en-US') + '/mo';
 }
-
+ 
 function syncShareLink(){
   const biz = encodeURIComponent(document.getElementById('bizName').value.trim());
   const type = document.getElementById('bizType').value;
   const base = window.location.href.split('?')[0];
   document.getElementById('shareLink').value = `${base}?biz=${biz}&type=${type}`;
 }
-
+ 
 function applyURLParams(){
   const params = new URLSearchParams(window.location.search);
   const biz = params.get('biz');
@@ -1374,7 +1374,7 @@ function applyURLParams(){
   if(type && copy[type]) document.getElementById('bizType').value = type;
   syncShareLink();
 }
-
+ 
 function resetDemo(){
   leadCount = 0; bookedCount = 0; completedCount = 0; reviewedCount = 0; busy = false;
   leadRows = [];
@@ -1392,15 +1392,15 @@ function resetDemo(){
   document.getElementById('phoneStage').innerHTML = '<div class="empty-state">Nothing yet — click "Start demo call" above.</div>';
   updateFunnel();
 }
-
+ 
 applyURLParams();
 calcROI();
-
+ 
 function toggleFaq(btn){
   const item = btn.closest('.faq-item');
   item.classList.toggle('open');
 }
-
+ 
 function initReveal(){
   const els = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver((entries) => {
@@ -1409,7 +1409,8 @@ function initReveal(){
   els.forEach(el => obs.observe(el));
 }
 initReveal();
-
+ 
 </script>
 </body>
 </html>
+ 
